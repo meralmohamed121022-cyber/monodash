@@ -1,0 +1,1144 @@
+﻿{
+    "countriesByHost":  [
+                            {
+                                "count":  4630,
+                                "dimensions":  {
+                                                   "countryName":  "SA",
+                                                   "requestHost":  "monosystem.monopharma.online"
+                                               },
+                                "sum":  {
+                                            "visits":  2170
+                                        }
+                            },
+                            {
+                                "count":  1180,
+                                "dimensions":  {
+                                                   "countryName":  "SA",
+                                                   "requestHost":  "monoclass.monopharma.online"
+                                               },
+                                "sum":  {
+                                            "visits":  830
+                                        }
+                            },
+                            {
+                                "count":  870,
+                                "dimensions":  {
+                                                   "countryName":  "SA",
+                                                   "requestHost":  "mononr.monopharma.online"
+                                               },
+                                "sum":  {
+                                            "visits":  150
+                                        }
+                            },
+                            {
+                                "count":  740,
+                                "dimensions":  {
+                                                   "countryName":  "US",
+                                                   "requestHost":  "monoclass.monopharma.online"
+                                               },
+                                "sum":  {
+                                            "visits":  600
+                                        }
+                            },
+                            {
+                                "count":  90,
+                                "dimensions":  {
+                                                   "countryName":  "SA",
+                                                   "requestHost":  "allmonosystem.monopharma.online"
+                                               },
+                                "sum":  {
+                                            "visits":  10
+                                        }
+                            },
+                            {
+                                "count":  80,
+                                "dimensions":  {
+                                                   "countryName":  "US",
+                                                   "requestHost":  "monosystem.monopharma.online"
+                                               },
+                                "sum":  {
+                                            "visits":  40
+                                        }
+                            },
+                            {
+                                "count":  30,
+                                "dimensions":  {
+                                                   "countryName":  "US",
+                                                   "requestHost":  "allmonosystem.monopharma.online"
+                                               },
+                                "sum":  {
+                                            "visits":  30
+                                        }
+                            },
+                            {
+                                "count":  20,
+                                "dimensions":  {
+                                                   "countryName":  "US",
+                                                   "requestHost":  "monodose.monopharma.online"
+                                               },
+                                "sum":  {
+                                            "visits":  20
+                                        }
+                            },
+                            {
+                                "count":  10,
+                                "dimensions":  {
+                                                   "countryName":  "SA",
+                                                   "requestHost":  "dawaview.monopharma.online"
+                                               },
+                                "sum":  {
+                                            "visits":  10
+                                        }
+                            },
+                            {
+                                "count":  10,
+                                "dimensions":  {
+                                                   "countryName":  "US",
+                                                   "requestHost":  "dawaview.monopharma.online"
+                                               },
+                                "sum":  {
+                                            "visits":  10
+                                        }
+                            },
+                            {
+                                "count":  10,
+                                "dimensions":  {
+                                                   "countryName":  "US",
+                                                   "requestHost":  "monovercel.monopharma.online"
+                                               },
+                                "sum":  {
+                                            "visits":  10
+                                        }
+                            },
+                            {
+                                "count":  10,
+                                "dimensions":  {
+                                                   "countryName":  "US",
+                                                   "requestHost":  "monoqbank.monopharma.online"
+                                               },
+                                "sum":  {
+                                            "visits":  10
+                                        }
+                            }
+                        ],
+    "dailyByHost":  [
+                        {
+                            "count":  50,
+                            "dimensions":  {
+                                               "date":  "2026-11-29",
+                                               "requestHost":  "monoclass.monopharma.online"
+                                           },
+                            "sum":  {
+                                        "visits":  10
+                                    }
+                        },
+                        {
+                            "count":  80,
+                            "dimensions":  {
+                                               "date":  "2026-11-30",
+                                               "requestHost":  "monoclass.monopharma.online"
+                                           },
+                            "sum":  {
+                                        "visits":  70
+                                    }
+                        },
+                        {
+                            "count":  1090,
+                            "dimensions":  {
+                                               "date":  "2026-12-01",
+                                               "requestHost":  "monoclass.monopharma.online"
+                                           },
+                            "sum":  {
+                                        "visits":  960
+                                    }
+                        },
+                        {
+                            "count":  20,
+                            "dimensions":  {
+                                               "date":  "2026-12-04",
+                                               "requestHost":  "monoclass.monopharma.online"
+                                           },
+                            "sum":  {
+                                        "visits":  10
+                                    }
+                        },
+                        {
+                            "count":  60,
+                            "dimensions":  {
+                                               "date":  "2026-12-20",
+                                               "requestHost":  "mononr.monopharma.online"
+                                           },
+                            "sum":  {
+                                        "visits":  30
+                                    }
+                        },
+                        {
+                            "count":  10,
+                            "dimensions":  {
+                                               "date":  "2026-12-20",
+                                               "requestHost":  "monovercel.monopharma.online"
+                                           },
+                            "sum":  {
+                                        "visits":  10
+                                    }
+                        },
+                        {
+                            "count":  80,
+                            "dimensions":  {
+                                               "date":  "2026-12-20",
+                                               "requestHost":  "monosystem.monopharma.online"
+                                           },
+                            "sum":  {
+                                        "visits":  50
+                                    }
+                        },
+                        {
+                            "count":  30,
+                            "dimensions":  {
+                                               "date":  "2026-12-20",
+                                               "requestHost":  "allmonosystem.monopharma.online"
+                                           },
+                            "sum":  {
+                                        "visits":  30
+                                    }
+                        },
+                        {
+                            "count":  10,
+                            "dimensions":  {
+                                               "date":  "2026-12-20",
+                                               "requestHost":  "monoqbank.monopharma.online"
+                                           },
+                            "sum":  {
+                                        "visits":  10
+                                    }
+                        },
+                        {
+                            "count":  20,
+                            "dimensions":  {
+                                               "date":  "2026-12-21",
+                                               "requestHost":  "monosystem.monopharma.online"
+                                           },
+                            "sum":  {
+                                        "visits":  10
+                                    }
+                        },
+                        {
+                            "count":  140,
+                            "dimensions":  {
+                                               "date":  "2026-12-21",
+                                               "requestHost":  "monoclass.monopharma.online"
+                                           },
+                            "sum":  {
+                                        "visits":  110
+                                    }
+                        },
+                        {
+                            "count":  20,
+                            "dimensions":  {
+                                               "date":  "2026-12-21",
+                                               "requestHost":  "mononr.monopharma.online"
+                                           },
+                            "sum":  {
+                                        "visits":  0
+                                    }
+                        },
+                        {
+                            "count":  180,
+                            "dimensions":  {
+                                               "date":  "2026-12-22",
+                                               "requestHost":  "mononr.monopharma.online"
+                                           },
+                            "sum":  {
+                                        "visits":  30
+                                    }
+                        },
+                        {
+                            "count":  90,
+                            "dimensions":  {
+                                               "date":  "2026-12-22",
+                                               "requestHost":  "monoclass.monopharma.online"
+                                           },
+                            "sum":  {
+                                        "visits":  90
+                                    }
+                        },
+                        {
+                            "count":  50,
+                            "dimensions":  {
+                                               "date":  "2026-12-22",
+                                               "requestHost":  "monosystem.monopharma.online"
+                                           },
+                            "sum":  {
+                                        "visits":  30
+                                    }
+                        },
+                        {
+                            "count":  1420,
+                            "dimensions":  {
+                                               "date":  "2026-12-23",
+                                               "requestHost":  "monosystem.monopharma.online"
+                                           },
+                            "sum":  {
+                                        "visits":  740
+                                    }
+                        },
+                        {
+                            "count":  20,
+                            "dimensions":  {
+                                               "date":  "2026-12-23",
+                                               "requestHost":  "dawaview.monopharma.online"
+                                           },
+                            "sum":  {
+                                        "visits":  20
+                                    }
+                        },
+                        {
+                            "count":  90,
+                            "dimensions":  {
+                                               "date":  "2026-12-23",
+                                               "requestHost":  "mononr.monopharma.online"
+                                           },
+                            "sum":  {
+                                        "visits":  20
+                                    }
+                        },
+                        {
+                            "count":  130,
+                            "dimensions":  {
+                                               "date":  "2026-12-23",
+                                               "requestHost":  "monoclass.monopharma.online"
+                                           },
+                            "sum":  {
+                                        "visits":  100
+                                    }
+                        },
+                        {
+                            "count":  50,
+                            "dimensions":  {
+                                               "date":  "2026-12-23",
+                                               "requestHost":  "allmonosystem.monopharma.online"
+                                           },
+                            "sum":  {
+                                        "visits":  0
+                                    }
+                        },
+                        {
+                            "count":  130,
+                            "dimensions":  {
+                                               "date":  "2026-12-24",
+                                               "requestHost":  "mononr.monopharma.online"
+                                           },
+                            "sum":  {
+                                        "visits":  10
+                                    }
+                        },
+                        {
+                            "count":  1790,
+                            "dimensions":  {
+                                               "date":  "2026-12-24",
+                                               "requestHost":  "monosystem.monopharma.online"
+                                           },
+                            "sum":  {
+                                        "visits":  760
+                                    }
+                        },
+                        {
+                            "count":  250,
+                            "dimensions":  {
+                                               "date":  "2026-12-24",
+                                               "requestHost":  "monoclass.monopharma.online"
+                                           },
+                            "sum":  {
+                                        "visits":  60
+                                    }
+                        },
+                        {
+                            "count":  70,
+                            "dimensions":  {
+                                               "date":  "2026-12-25",
+                                               "requestHost":  "monoclass.monopharma.online"
+                                           },
+                            "sum":  {
+                                        "visits":  20
+                                    }
+                        },
+                        {
+                            "count":  500,
+                            "dimensions":  {
+                                               "date":  "2026-12-25",
+                                               "requestHost":  "monosystem.monopharma.online"
+                                           },
+                            "sum":  {
+                                        "visits":  230
+                                    }
+                        },
+                        {
+                            "count":  20,
+                            "dimensions":  {
+                                               "date":  "2026-12-25",
+                                               "requestHost":  "mononr.monopharma.online"
+                                           },
+                            "sum":  {
+                                        "visits":  10
+                                    }
+                        },
+                        {
+                            "count":  150,
+                            "dimensions":  {
+                                               "date":  "2026-12-26",
+                                               "requestHost":  "mononr.monopharma.online"
+                                           },
+                            "sum":  {
+                                        "visits":  10
+                                    }
+                        },
+                        {
+                            "count":  10,
+                            "dimensions":  {
+                                               "date":  "2026-12-26",
+                                               "requestHost":  "monodose.monopharma.online"
+                                           },
+                            "sum":  {
+                                        "visits":  10
+                                    }
+                        },
+                        {
+                            "count":  440,
+                            "dimensions":  {
+                                               "date":  "2026-12-26",
+                                               "requestHost":  "monosystem.monopharma.online"
+                                           },
+                            "sum":  {
+                                        "visits":  190
+                                    }
+                        },
+                        {
+                            "count":  80,
+                            "dimensions":  {
+                                               "date":  "2026-12-27",
+                                               "requestHost":  "monosystem.monopharma.online"
+                                           },
+                            "sum":  {
+                                        "visits":  40
+                                    }
+                        },
+                        {
+                            "count":  100,
+                            "dimensions":  {
+                                               "date":  "2026-12-27",
+                                               "requestHost":  "mononr.monopharma.online"
+                                           },
+                            "sum":  {
+                                        "visits":  0
+                                    }
+                        },
+                        {
+                            "count":  130,
+                            "dimensions":  {
+                                               "date":  "2026-12-28",
+                                               "requestHost":  "monosystem.monopharma.online"
+                                           },
+                            "sum":  {
+                                        "visits":  60
+                                    }
+                        },
+                        {
+                            "count":  10,
+                            "dimensions":  {
+                                               "date":  "2026-12-28",
+                                               "requestHost":  "monodose.monopharma.online"
+                                           },
+                            "sum":  {
+                                        "visits":  10
+                                    }
+                        },
+                        {
+                            "count":  40,
+                            "dimensions":  {
+                                               "date":  "2026-12-28",
+                                               "requestHost":  "mononr.monopharma.online"
+                                           },
+                            "sum":  {
+                                        "visits":  10
+                                    }
+                        },
+                        {
+                            "count":  200,
+                            "dimensions":  {
+                                               "date":  "2026-12-29",
+                                               "requestHost":  "monosystem.monopharma.online"
+                                           },
+                            "sum":  {
+                                        "visits":  100
+                                    }
+                        },
+                        {
+                            "count":  40,
+                            "dimensions":  {
+                                               "date":  "2026-12-29",
+                                               "requestHost":  "allmonosystem.monopharma.online"
+                                           },
+                            "sum":  {
+                                        "visits":  10
+                                    }
+                        },
+                        {
+                            "count":  80,
+                            "dimensions":  {
+                                               "date":  "2026-12-29",
+                                               "requestHost":  "mononr.monopharma.online"
+                                           },
+                            "sum":  {
+                                        "visits":  30
+                                    }
+                        }
+                    ],
+    "devicesByHost":  [
+                          {
+                              "count":  4070,
+                              "dimensions":  {
+                                                 "deviceType":  "mobile",
+                                                 "requestHost":  "monosystem.monopharma.online"
+                                             },
+                              "sum":  {
+                                          "visits":  2180
+                                      }
+                          },
+                          {
+                              "count":  1580,
+                              "dimensions":  {
+                                                 "deviceType":  "desktop",
+                                                 "requestHost":  "monoclass.monopharma.online"
+                                             },
+                              "sum":  {
+                                          "visits":  1130
+                                      }
+                          },
+                          {
+                              "count":  860,
+                              "dimensions":  {
+                                                 "deviceType":  "desktop",
+                                                 "requestHost":  "mononr.monopharma.online"
+                                             },
+                              "sum":  {
+                                          "visits":  140
+                                      }
+                          },
+                          {
+                              "count":  610,
+                              "dimensions":  {
+                                                 "deviceType":  "desktop",
+                                                 "requestHost":  "monosystem.monopharma.online"
+                                             },
+                              "sum":  {
+                                          "visits":  20
+                                      }
+                          },
+                          {
+                              "count":  290,
+                              "dimensions":  {
+                                                 "deviceType":  "mobile",
+                                                 "requestHost":  "monoclass.monopharma.online"
+                                             },
+                              "sum":  {
+                                          "visits":  280
+                                      }
+                          },
+                          {
+                              "count":  70,
+                              "dimensions":  {
+                                                 "deviceType":  "desktop",
+                                                 "requestHost":  "allmonosystem.monopharma.online"
+                                             },
+                              "sum":  {
+                                          "visits":  40
+                                      }
+                          },
+                          {
+                              "count":  50,
+                              "dimensions":  {
+                                                 "deviceType":  "tablet",
+                                                 "requestHost":  "monoclass.monopharma.online"
+                                             },
+                              "sum":  {
+                                          "visits":  20
+                                      }
+                          },
+                          {
+                              "count":  50,
+                              "dimensions":  {
+                                                 "deviceType":  "tablet",
+                                                 "requestHost":  "allmonosystem.monopharma.online"
+                                             },
+                              "sum":  {
+                                          "visits":  0
+                                      }
+                          },
+                          {
+                              "count":  30,
+                              "dimensions":  {
+                                                 "deviceType":  "tablet",
+                                                 "requestHost":  "monosystem.monopharma.online"
+                                             },
+                              "sum":  {
+                                          "visits":  10
+                                      }
+                          },
+                          {
+                              "count":  20,
+                              "dimensions":  {
+                                                 "deviceType":  "mobile",
+                                                 "requestHost":  "dawaview.monopharma.online"
+                                             },
+                              "sum":  {
+                                          "visits":  20
+                                      }
+                          },
+                          {
+                              "count":  20,
+                              "dimensions":  {
+                                                 "deviceType":  "mobile",
+                                                 "requestHost":  "monodose.monopharma.online"
+                                             },
+                              "sum":  {
+                                          "visits":  20
+                                      }
+                          },
+                          {
+                              "count":  10,
+                              "dimensions":  {
+                                                 "deviceType":  "mobile",
+                                                 "requestHost":  "monovercel.monopharma.online"
+                                             },
+                              "sum":  {
+                                          "visits":  10
+                                      }
+                          },
+                          {
+                              "count":  10,
+                              "dimensions":  {
+                                                 "deviceType":  "mobile",
+                                                 "requestHost":  "monoqbank.monopharma.online"
+                                             },
+                              "sum":  {
+                                          "visits":  10
+                                      }
+                          },
+                          {
+                              "count":  10,
+                              "dimensions":  {
+                                                 "deviceType":  "mobile",
+                                                 "requestHost":  "mononr.monopharma.online"
+                                             },
+                              "sum":  {
+                                          "visits":  10
+                                      }
+                          }
+                      ],
+    "hosts24h":  [
+                     {
+                         "count":  265,
+                         "dimensions":  {
+                                            "requestHost":  "monosystem.monopharma.online"
+                                        },
+                         "sum":  {
+                                     "visits":  147
+                                 }
+                     },
+                     {
+                         "count":  108,
+                         "dimensions":  {
+                                            "requestHost":  "mononr.monopharma.online"
+                                        },
+                         "sum":  {
+                                     "visits":  19
+                                 }
+                     },
+                     {
+                         "count":  12,
+                         "dimensions":  {
+                                            "requestHost":  "allmonosystem.monopharma.online"
+                                        },
+                         "sum":  {
+                                     "visits":  2
+                                 }
+                     },
+                     {
+                         "count":  3,
+                         "dimensions":  {
+                                            "requestHost":  "monodose.monopharma.online"
+                                        },
+                         "sum":  {
+                                     "visits":  3
+                                 }
+                     }
+                 ],
+    "hosts30d":  [
+                     {
+                         "count":  4710,
+                         "dimensions":  {
+                                            "requestHost":  "monosystem.monopharma.online"
+                                        },
+                         "sum":  {
+                                     "visits":  2210
+                                 }
+                     },
+                     {
+                         "count":  1920,
+                         "dimensions":  {
+                                            "requestHost":  "monoclass.monopharma.online"
+                                        },
+                         "sum":  {
+                                     "visits":  1430
+                                 }
+                     },
+                     {
+                         "count":  870,
+                         "dimensions":  {
+                                            "requestHost":  "mononr.monopharma.online"
+                                        },
+                         "sum":  {
+                                     "visits":  150
+                                 }
+                     },
+                     {
+                         "count":  120,
+                         "dimensions":  {
+                                            "requestHost":  "allmonosystem.monopharma.online"
+                                        },
+                         "sum":  {
+                                     "visits":  40
+                                 }
+                     },
+                     {
+                         "count":  20,
+                         "dimensions":  {
+                                            "requestHost":  "monodose.monopharma.online"
+                                        },
+                         "sum":  {
+                                     "visits":  20
+                                 }
+                     },
+                     {
+                         "count":  20,
+                         "dimensions":  {
+                                            "requestHost":  "dawaview.monopharma.online"
+                                        },
+                         "sum":  {
+                                     "visits":  20
+                                 }
+                     },
+                     {
+                         "count":  10,
+                         "dimensions":  {
+                                            "requestHost":  "monoqbank.monopharma.online"
+                                        },
+                         "sum":  {
+                                     "visits":  10
+                                 }
+                     },
+                     {
+                         "count":  10,
+                         "dimensions":  {
+                                            "requestHost":  "monovercel.monopharma.online"
+                                        },
+                         "sum":  {
+                                     "visits":  10
+                                 }
+                     }
+                 ],
+    "hosts7d":  [
+                    {
+                        "count":  4634,
+                        "dimensions":  {
+                                           "requestHost":  "monosystem.monopharma.online"
+                                       },
+                        "sum":  {
+                                    "visits":  2091
+                                }
+                    },
+                    {
+                        "count":  577,
+                        "dimensions":  {
+                                           "requestHost":  "mononr.monopharma.online"
+                                       },
+                        "sum":  {
+                                    "visits":  89
+                                }
+                    },
+                    {
+                        "count":  381,
+                        "dimensions":  {
+                                           "requestHost":  "monoclass.monopharma.online"
+                                       },
+                        "sum":  {
+                                    "visits":  182
+                                }
+                    },
+                    {
+                        "count":  52,
+                        "dimensions":  {
+                                           "requestHost":  "allmonosystem.monopharma.online"
+                                       },
+                        "sum":  {
+                                    "visits":  8
+                                }
+                    },
+                    {
+                        "count":  23,
+                        "dimensions":  {
+                                           "requestHost":  "monodose.monopharma.online"
+                                       },
+                        "sum":  {
+                                    "visits":  23
+                                }
+                    },
+                    {
+                        "count":  18,
+                        "dimensions":  {
+                                           "requestHost":  "dawaview.monopharma.online"
+                                       },
+                        "sum":  {
+                                    "visits":  18
+                                }
+                    },
+                    {
+                        "count":  12,
+                        "dimensions":  {
+                                           "requestHost":  "moduty.monopharma.online"
+                                       },
+                        "sum":  {
+                                    "visits":  12
+                                }
+                    },
+                    {
+                        "count":  7,
+                        "dimensions":  {
+                                           "requestHost":  "mokholeif.monopharma.online"
+                                       },
+                        "sum":  {
+                                    "visits":  7
+                                }
+                    },
+                    {
+                        "count":  2,
+                        "dimensions":  {
+                                           "requestHost":  "monoqbank.monopharma.online"
+                                       },
+                        "sum":  {
+                                    "visits":  2
+                                }
+                    },
+                    {
+                        "count":  1,
+                        "dimensions":  {
+                                           "requestHost":  "monovercel.monopharma.online"
+                                       },
+                        "sum":  {
+                                    "visits":  1
+                                }
+                    }
+                ],
+    "pathsByHost":  [
+                        {
+                            "count":  2380,
+                            "dimensions":  {
+                                               "requestHost":  "monosystem.monopharma.online",
+                                               "requestPath":  "/"
+                                           },
+                            "sum":  {
+                                        "visits":  2130
+                                    }
+                        },
+                        {
+                            "count":  2150,
+                            "dimensions":  {
+                                               "requestHost":  "monosystem.monopharma.online",
+                                               "requestPath":  "/offersgit"
+                                           },
+                            "sum":  {
+                                        "visits":  80
+                                    }
+                        },
+                        {
+                            "count":  1350,
+                            "dimensions":  {
+                                               "requestHost":  "monoclass.monopharma.online",
+                                               "requestPath":  "/join"
+                                           },
+                            "sum":  {
+                                        "visits":  1240
+                                    }
+                        },
+                        {
+                            "count":  870,
+                            "dimensions":  {
+                                               "requestHost":  "mononr.monopharma.online",
+                                               "requestPath":  "/"
+                                           },
+                            "sum":  {
+                                        "visits":  150
+                                    }
+                        },
+                        {
+                            "count":  110,
+                            "dimensions":  {
+                                               "requestHost":  "monoclass.monopharma.online",
+                                               "requestPath":  "/arena/"
+                                           },
+                            "sum":  {
+                                        "visits":  20
+                                    }
+                        },
+                        {
+                            "count":  100,
+                            "dimensions":  {
+                                               "requestHost":  "allmonosystem.monopharma.online",
+                                               "requestPath":  "/"
+                                           },
+                            "sum":  {
+                                        "visits":  40
+                                    }
+                        },
+                        {
+                            "count":  80,
+                            "dimensions":  {
+                                               "requestHost":  "monosystem.monopharma.online",
+                                               "requestPath":  "/dev.htm"
+                                           },
+                            "sum":  {
+                                        "visits":  0
+                                    }
+                        },
+                        {
+                            "count":  70,
+                            "dimensions":  {
+                                               "requestHost":  "monoclass.monopharma.online",
+                                               "requestPath":  "/cp/game"
+                                           },
+                            "sum":  {
+                                        "visits":  10
+                                    }
+                        },
+                        {
+                            "count":  60,
+                            "dimensions":  {
+                                               "requestHost":  "monosystem.monopharma.online",
+                                               "requestPath":  "/expiry"
+                                           },
+                            "sum":  {
+                                        "visits":  0
+                                    }
+                        },
+                        {
+                            "count":  60,
+                            "dimensions":  {
+                                               "requestHost":  "monoclass.monopharma.online",
+                                               "requestPath":  "/login"
+                                           },
+                            "sum":  {
+                                        "visits":  10
+                                    }
+                        },
+                        {
+                            "count":  50,
+                            "dimensions":  {
+                                               "requestHost":  "monoclass.monopharma.online",
+                                               "requestPath":  "/presenter/666666"
+                                           },
+                            "sum":  {
+                                        "visits":  20
+                                    }
+                        },
+                        {
+                            "count":  50,
+                            "dimensions":  {
+                                               "requestHost":  "monoclass.monopharma.online",
+                                               "requestPath":  "/"
+                                           },
+                            "sum":  {
+                                        "visits":  50
+                                    }
+                        },
+                        {
+                            "count":  50,
+                            "dimensions":  {
+                                               "requestHost":  "monoclass.monopharma.online",
+                                               "requestPath":  "/presenter/299337"
+                                           },
+                            "sum":  {
+                                        "visits":  40
+                                    }
+                        },
+                        {
+                            "count":  40,
+                            "dimensions":  {
+                                               "requestHost":  "monoclass.monopharma.online",
+                                               "requestPath":  "/cp/classes"
+                                           },
+                            "sum":  {
+                                        "visits":  10
+                                    }
+                        },
+                        {
+                            "count":  40,
+                            "dimensions":  {
+                                               "requestHost":  "monosystem.monopharma.online",
+                                               "requestPath":  "/mwazna.htm"
+                                           },
+                            "sum":  {
+                                        "visits":  0
+                                    }
+                        },
+                        {
+                            "count":  30,
+                            "dimensions":  {
+                                               "requestHost":  "monoclass.monopharma.online",
+                                               "requestPath":  "/cp/reports"
+                                           },
+                            "sum":  {
+                                        "visits":  10
+                                    }
+                        },
+                        {
+                            "count":  20,
+                            "dimensions":  {
+                                               "requestHost":  "allmonosystem.monopharma.online",
+                                               "requestPath":  "/Offers%20Dash"
+                                           },
+                            "sum":  {
+                                        "visits":  0
+                                    }
+                        },
+                        {
+                            "count":  20,
+                            "dimensions":  {
+                                               "requestHost":  "monoclass.monopharma.online",
+                                               "requestPath":  "/cp/activities"
+                                           },
+                            "sum":  {
+                                        "visits":  0
+                                    }
+                        },
+                        {
+                            "count":  20,
+                            "dimensions":  {
+                                               "requestHost":  "dawaview.monopharma.online",
+                                               "requestPath":  "/"
+                                           },
+                            "sum":  {
+                                        "visits":  20
+                                    }
+                        },
+                        {
+                            "count":  20,
+                            "dimensions":  {
+                                               "requestHost":  "monodose.monopharma.online",
+                                               "requestPath":  "/"
+                                           },
+                            "sum":  {
+                                        "visits":  20
+                                    }
+                        },
+                        {
+                            "count":  20,
+                            "dimensions":  {
+                                               "requestHost":  "monoclass.monopharma.online",
+                                               "requestPath":  "/presenter/899184"
+                                           },
+                            "sum":  {
+                                        "visits":  10
+                                    }
+                        },
+                        {
+                            "count":  10,
+                            "dimensions":  {
+                                               "requestHost":  "monoclass.monopharma.online",
+                                               "requestPath":  "/cp/analytics"
+                                           },
+                            "sum":  {
+                                        "visits":  0
+                                    }
+                        },
+                        {
+                            "count":  10,
+                            "dimensions":  {
+                                               "requestHost":  "monovercel.monopharma.online",
+                                               "requestPath":  "/"
+                                           },
+                            "sum":  {
+                                        "visits":  10
+                                    }
+                        },
+                        {
+                            "count":  10,
+                            "dimensions":  {
+                                               "requestHost":  "monoclass.monopharma.online",
+                                               "requestPath":  "/cp/account"
+                                           },
+                            "sum":  {
+                                        "visits":  0
+                                    }
+                        },
+                        {
+                            "count":  10,
+                            "dimensions":  {
+                                               "requestHost":  "monoclass.monopharma.online",
+                                               "requestPath":  "/presenter/724948"
+                                           },
+                            "sum":  {
+                                        "visits":  0
+                                    }
+                        },
+                        {
+                            "count":  10,
+                            "dimensions":  {
+                                               "requestHost":  "monoclass.monopharma.online",
+                                               "requestPath":  "/presenter/205834"
+                                           },
+                            "sum":  {
+                                        "visits":  0
+                                    }
+                        },
+                        {
+                            "count":  10,
+                            "dimensions":  {
+                                               "requestHost":  "monoqbank.monopharma.online",
+                                               "requestPath":  "/"
+                                           },
+                            "sum":  {
+                                        "visits":  10
+                                    }
+                        },
+                        {
+                            "count":  10,
+                            "dimensions":  {
+                                               "requestHost":  "monoclass.monopharma.online",
+                                               "requestPath":  "/cp/workspaces"
+                                           },
+                            "sum":  {
+                                        "visits":  0
+                                    }
+                        },
+                        {
+                            "count":  10,
+                            "dimensions":  {
+                                               "requestHost":  "monoclass.monopharma.online",
+                                               "requestPath":  "/cp/settings"
+                                           },
+                            "sum":  {
+                                        "visits":  0
+                                    }
+                        },
+                        {
+                            "count":  10,
+                            "dimensions":  {
+                                               "requestHost":  "monoclass.monopharma.online",
+                                               "requestPath":  "/cp/welcome"
+                                           },
+                            "sum":  {
+                                        "visits":  10
+                                    }
+                        }
+                    ]
+}
