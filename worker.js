@@ -13,9 +13,14 @@ export default {
     if (request.method === "OPTIONS") return new Response(null, { headers: cors });
 
     const now = new Date();
+    const KSA_OFFSET_MS = 3 * 3600000;
+    const nowKSA = new Date(now.getTime() + KSA_OFFSET_MS);
+    const ksaMidnightUTC = Date.UTC(nowKSA.getUTCFullYear(), nowKSA.getUTCMonth(), nowKSA.getUTCDate()) - KSA_OFFSET_MS;
+    const ksaDate = `${nowKSA.getUTCFullYear()}-${String(nowKSA.getUTCMonth() + 1).padStart(2, "0")}-${String(nowKSA.getUTCDate()).padStart(2, "0")}`;
+
     const d30 = new Date(now.getTime() - 30 * 86400000).toISOString();
     const d7  = new Date(now.getTime() -  7 * 86400000).toISOString();
-    const d1  = new Date(now.getTime() -  1 * 86400000).toISOString();
+    const d1  = new Date(ksaMidnightUTC).toISOString(); // Exact Saudi Arabia midnight (00:00 UTC+3)
 
     const query = `
       query ($accountTag: string!, $siteTag: string!, $d1: Time!, $d7: Time!, $d30: Time!, $now: Time!) {
@@ -53,7 +58,7 @@ export default {
     const acct = json?.data?.viewer?.accounts?.[0];
     if (!acct) return new Response(JSON.stringify({ error: json.errors || "No data" }), { status: 502, headers: { ...cors, "Content-Type": "application/json" } });
 
-    return new Response(JSON.stringify(acct), {
+    return new Response(JSON.stringify({ ...acct, ksaDate }), {
       headers: { ...cors, "Content-Type": "application/json", "Cache-Control": "public, max-age=45" },
     });
   },

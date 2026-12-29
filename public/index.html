@@ -1,0 +1,2040 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="htmlRoot">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MonoDash — لوحة تحليلات monopharma.online</title>
+<meta name="theme-color" content="#0d9488" />
+<meta name="application-name" content="MonoDash" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="MonoDash" />
+<link rel="icon" type="image/svg+xml" href="/icon.svg" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/manifest.webmanifest" />
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --surface: #ffffff;
+    --surface-soft: #f8fafc;
+    --ink: #0f172a;
+    --muted: #526277;
+    --border: #dfe7ef;
+    --primary: #0d9488;
+    --primary-soft: #e6f7f5;
+    --navy: #0f2942;
+    --blue: #0284c7;
+    --blue-soft: #e0f2fe;
+    --amber: #d97706;
+    --amber-soft: #fef3c7;
+    --indigo: #4f46e5;
+    --indigo-soft: #eef2ff;
+    --radius: 16px;
+    --shadow: 0 8px 24px rgba(15, 41, 66, 0.055);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", Tahoma, "Cairo", system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    padding-bottom: 48px;
+  }
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 24px;
+    position: sticky; top: 0; z-index: 30;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 12px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .logo {
+    width: 42px; height: 42px; border-radius: 12px;
+    background: linear-gradient(135deg, #0d9488, #0284c7);
+    color: #fff; display: grid; place-items: center;
+    font-weight: 900; font-size: 17px;
+    box-shadow: 0 6px 16px rgba(2, 132, 199, 0.25);
+    flex-shrink: 0;
+  }
+  .brand h1 { font-size: 17px; font-weight: 800; color: var(--navy); }
+  .brand p { font-size: 12px; color: var(--muted); }
+
+  .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .badge-live {
+    background: var(--primary-soft); color: #0f766e;
+    border: 1px solid #b8e6e0;
+    padding: 6px 12px; border-radius: 999px;
+    font-size: 12px; font-weight: 800;
+    display: flex; align-items: center; gap: 7px;
+  }
+  .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #0d9488;
+    animation: pulse 1.8s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(13, 148, 136, 0.45); }
+    50% { box-shadow: 0 0 0 6px rgba(13, 148, 136, 0); }
+  }
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--navy);
+    padding: 7px 13px; border-radius: 10px;
+    font-size: 12px; font-weight: 800;
+    cursor: pointer; font-family: inherit;
+    transition: all 0.14s ease;
+  }
+  .btn:hover { border-color: var(--primary); color: #0f766e; background: var(--primary-soft); }
+  .btn-primary {
+    background: var(--navy); color: #fff; border-color: var(--navy);
+  }
+  .btn-primary:hover { background: #1a3f63; color: #fff; }
+
+  .wrap { max-width: 1420px; margin: 0 auto; padding: 18px 20px 0; display: flex; flex-direction: column; gap: 16px; }
+
+  /* Site Selector Pills */
+  .site-tabs {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+    box-shadow: var(--shadow);
+  }
+  .tab-label { font-size: 12px; font-weight: 800; color: var(--muted); margin-inline-end: 4px; }
+  .site-pill {
+    border: 1px solid var(--border);
+    background: var(--surface-soft);
+    color: var(--navy);
+    padding: 6px 13px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.14s ease;
+  }
+  .site-pill:hover { border-color: var(--primary); color: #0f766e; }
+  .site-pill.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+  /* KPI Grid */
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+  @media (max-width: 960px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .kpis { grid-template-columns: 1fr; } }
+
+  .kpi {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    display: flex; flex-direction: column; gap: 6px;
+    border-top: 3px solid var(--primary);
+  }
+  .kpi.blue { border-top-color: var(--blue); }
+  .kpi.amber { border-top-color: var(--amber); }
+  .kpi.indigo { border-top-color: var(--indigo); }
+  .kpi-label { font-size: 12px; font-weight: 700; color: var(--muted); }
+  .kpi-val {
+    font-size: 30px; font-weight: 900; color: var(--navy);
+    font-variant-numeric: tabular-nums; line-height: 1.15;
+  }
+  .kpi-sub { font-size: 12px; color: var(--primary); font-weight: 700; }
+  .kpi.blue .kpi-sub { color: var(--blue); }
+  .kpi.amber .kpi-sub { color: var(--amber); }
+  .kpi.indigo .kpi-sub { color: var(--indigo); }
+
+  .grid-2 { display: grid; grid-template-columns: 1.65fr 1fr; gap: 16px; }
+  .grid-equal { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 1024px) { .grid-2, .grid-equal { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .card-head {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    flex-wrap: wrap;
+  }
+  .card-head h2 { font-size: 15px; font-weight: 800; color: var(--navy); }
+  .card-head span { font-size: 11px; font-weight: 700; color: var(--muted); background: var(--surface-soft); padding: 3px 9px; border-radius: 999px; border: 1px solid var(--border); }
+  .card-body { padding: 16px 18px; position: relative; }
+
+  /* Pure SVG Area Chart */
+  .chart-legend { display: flex; gap: 16px; font-size: 12px; font-weight: 700; margin-bottom: 10px; }
+  .leg-item { display: flex; align-items: center; gap: 6px; color: var(--navy); }
+  .leg-dot { width: 10px; height: 10px; border-radius: 3px; }
+  .svg-tooltip {
+    position: absolute; pointer-events: none;
+    background: rgba(15, 23, 42, 0.94); color: #fff;
+    padding: 8px 12px; border-radius: 10px;
+    font-size: 12px; font-weight: 700;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.22);
+    display: none; z-index: 15; white-space: nowrap;
+  }
+
+  /* Pure SVG Donut */
+  .donut-wrap { display: flex; align-items: center; justify-content: center; gap: 22px; flex-wrap: wrap; min-height: 230px; }
+  .donut-legend { display: flex; flex-direction: column; gap: 10px; min-width: 140px; }
+  .dleg-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; font-size: 13px; font-weight: 700; }
+  .dleg-left { display: flex; align-items: center; gap: 8px; }
+  .dleg-swatch { width: 12px; height: 12px; border-radius: 4px; }
+
+  /* Table */
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th {
+    text-align: start; padding: 10px 14px;
+    background: var(--surface-soft); color: var(--muted);
+    font-size: 11px; font-weight: 800;
+    border-bottom: 1px solid var(--border);
+  }
+  td {
+    padding: 11px 14px;
+    border-bottom: 1px solid #eef2f6;
+    font-variant-numeric: tabular-nums;
+  }
+  tr.clickable { cursor: pointer; transition: background 0.12s; }
+  tr.clickable:hover { background: #f4fbfa; }
+  tr.selected-row { background: var(--primary-soft); }
+  .host-chip { font-weight: 800; color: var(--navy); direction: ltr; display: inline-block; unicode-bidi: isolate; }
+  .num-pill {
+    display: inline-block; background: var(--blue-soft); color: var(--blue);
+    padding: 2px 9px; border-radius: 999px; font-weight: 800; font-size: 12px;
+  }
+  .auto-tag {
+    display: inline-block; font-size: 10px; font-weight: 800;
+    background: var(--primary-soft); color: #0f766e;
+    padding: 2px 7px; border-radius: 999px; margin-inline-start: 6px;
+  }
+
+  .bar-row { display: flex; flex-direction: column; gap: 5px; margin-bottom: 11px; }
+  .bar-top { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; gap: 8px; }
+  .bar-track { height: 8px; border-radius: 999px; background: #eef2f6; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #0d9488, #0284c7); transition: width 0.35s ease; }
+  .bar-fill.warm { background: linear-gradient(90deg, #f59e0b, #0d9488); }
+
+  footer {
+    max-width: 1420px; margin: 22px auto 0; padding: 0 20px;
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    font-size: 12px; color: var(--muted);
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo" style="padding:0;overflow:hidden;background:transparent;box-shadow:none;"><img src="/icon.svg" alt="MonoDash" width="42" height="42" style="display:block;border-radius:12px;" /></div>
+    <div>
+      <h1 id="hdrTitle"></h1>
+      <p id="hdrSub"></p>
+    </div>
+  </div>
+  <div class="header-actions">
+    <div class="badge-live">
+      <div class="dot"></div>
+      <span id="liveStatus"></span>
+    </div>
+    <a class="btn" id="offersDashBtn" href="https://allmonosystem.monopharma.online/Offers%20Dash" target="_blank" rel="noopener" style="text-decoration:none;border-color:#0d9488;color:#0f766e;background:#e6f7f5;"></a>
+    <button class="btn" id="refreshBtn"></button>
+    <button class="btn btn-primary" id="langToggle"></button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="site-tabs" id="siteTabs"></section>
+
+  <section class="kpis">
+    <div class="kpi">
+      <div class="kpi-label" id="lbl24"></div>
+      <div class="kpi-val" id="kpi24v">0</div>
+      <div class="kpi-sub" id="kpi24p"></div>
+    </div>
+    <div class="kpi blue">
+      <div class="kpi-label" id="lbl7"></div>
+      <div class="kpi-val" id="kpi7v">0</div>
+      <div class="kpi-sub" id="kpi7p"></div>
+    </div>
+    <div class="kpi amber">
+      <div class="kpi-label" id="lbl30"></div>
+      <div class="kpi-val" id="kpi30v">0</div>
+      <div class="kpi-sub" id="kpi30p"></div>
+    </div>
+    <div class="kpi indigo">
+      <div class="kpi-label" id="lblRatio"></div>
+      <div class="kpi-val" id="kpiRatio">0.0</div>
+      <div class="kpi-sub" id="kpiActiveSites"></div>
+    </div>
+  </section>
+
+  <section class="grid-2">
+    <div class="card">
+      <div class="card-head">
+        <h2 id="trendTitle"></h2>
+        <span id="trendBadge">Cloudflare GraphQL</span>
+      </div>
+      <div class="card-body">
+        <div class="chart-legend" id="trendLegend"></div>
+        <div id="trendChart" style="width:100%;"></div>
+        <div class="svg-tooltip" id="trendTooltip"></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <h2 id="deviceTitle"></h2>
+        <span id="deviceBadge"></span>
+      </div>
+      <div class="card-body">
+        <div class="donut-wrap" id="deviceChart"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2 id="tableTitle"></h2>
+      <span id="tableBadge"></span>
+    </div>
+    <div class="card-body" style="padding:0; overflow-x:auto;">
+      <table>
+        <thead id="sitesThead"></thead>
+        <tbody id="sitesTbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="grid-equal">
+    <div class="card">
+      <div class="card-head">
+        <h2 id="pathsTitle"></h2>
+        <span id="pathsBadge"></span>
+      </div>
+      <div class="card-body" id="pathsBody"></div>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <h2 id="countriesTitle"></h2>
+        <span id="countriesBadge"></span>
+      </div>
+      <div class="card-body" id="countriesBody"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2 id="phTitle"></h2>
+      <span id="phBadge">Supabase · Live</span>
+    </div>
+    <div class="card-body" style="padding:0; overflow-x:auto;">
+      <div id="phNotice" style="padding:14px 18px;font-size:13px;color:#526277;display:none;"></div>
+      <table>
+        <thead id="phThead"></thead>
+        <tbody id="phTbody"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span id="footerLeft"></span>
+  <span id="footerRight"></span>
+</footer>
+
+<script>
+// Optional live Cloudflare Worker URL (override via ?api=https://...)
+const URL_API = new URLSearchParams(location.search).get("api") || "";
+let LIVE_API_URL = URL_API || "https://monodash-api.meralmohamed121022.workers.dev"; // e.g. "https://mono-analytics-api.YOUR.workers.dev/api/stats"
+
+let CF_DATA = {
+    "countriesByHost":  [
+                            {
+                                "count":  4630,
+                                "dimensions":  {
+                                                   "countryName":  "SA",
+                                                   "requestHost":  "monosystem.monopharma.online"
+                                               },
+                                "sum":  {
+                                            "visits":  2170
+                                        }
+                            },
+                            {
+                                "count":  1180,
+                                "dimensions":  {
+                                                   "countryName":  "SA",
+                                                   "requestHost":  "monoclass.monopharma.online"
+                                               },
+                                "sum":  {
+                                            "visits":  830
+                                        }
+                            },
+                            {
+                                "count":  870,
+                                "dimensions":  {
+                                                   "countryName":  "SA",
+                                                   "requestHost":  "mononr.monopharma.online"
+                                               },
+                                "sum":  {
+                                            "visits":  150
+                                        }
+                            },
+                            {
+                                "count":  740,
+                                "dimensions":  {
+                                                   "countryName":  "US",
+                                                   "requestHost":  "monoclass.monopharma.online"
+                                               },
+                                "sum":  {
+                                            "visits":  600
+                                        }
+                            },
+                            {
+                                "count":  90,
+                                "dimensions":  {
+                                                   "countryName":  "SA",
+                                                   "requestHost":  "allmonosystem.monopharma.online"
+                                               },
+                                "sum":  {
+                                            "visits":  10
+                                        }
+                            },
+                            {
+                                "count":  80,
+                                "dimensions":  {
+                                                   "countryName":  "US",
+                                                   "requestHost":  "monosystem.monopharma.online"
+                                               },
+                                "sum":  {
+                                            "visits":  40
+                                        }
+                            },
+                            {
+                                "count":  30,
+                                "dimensions":  {
+                                                   "countryName":  "US",
+                                                   "requestHost":  "allmonosystem.monopharma.online"
+                                               },
+                                "sum":  {
+                                            "visits":  30
+                                        }
+                            },
+                            {
+                                "count":  20,
+                                "dimensions":  {
+                                                   "countryName":  "US",
+                                                   "requestHost":  "monodose.monopharma.online"
+                                               },
+                                "sum":  {
+                                            "visits":  20
+                                        }
+                            },
+                            {
+                                "count":  10,
+                                "dimensions":  {
+                                                   "countryName":  "SA",
+                                                   "requestHost":  "dawaview.monopharma.online"
+                                               },
+                                "sum":  {
+                                            "visits":  10
+                                        }
+                            },
+                            {
+                                "count":  10,
+                                "dimensions":  {
+                                                   "countryName":  "US",
+                                                   "requestHost":  "dawaview.monopharma.online"
+                                               },
+                                "sum":  {
+                                            "visits":  10
+                                        }
+                            },
+                            {
+                                "count":  10,
+                                "dimensions":  {
+                                                   "countryName":  "US",
+                                                   "requestHost":  "monovercel.monopharma.online"
+                                               },
+                                "sum":  {
+                                            "visits":  10
+                                        }
+                            },
+                            {
+                                "count":  10,
+                                "dimensions":  {
+                                                   "countryName":  "US",
+                                                   "requestHost":  "monoqbank.monopharma.online"
+                                               },
+                                "sum":  {
+                                            "visits":  10
+                                        }
+                            }
+                        ],
+    "dailyByHost":  [
+                        {
+                            "count":  50,
+                            "dimensions":  {
+                                               "date":  "2026-11-29",
+                                               "requestHost":  "monoclass.monopharma.online"
+                                           },
+                            "sum":  {
+                                        "visits":  10
+                                    }
+                        },
+                        {
+                            "count":  80,
+                            "dimensions":  {
+                                               "date":  "2026-11-30",
+                                               "requestHost":  "monoclass.monopharma.online"
+                                           },
+                            "sum":  {
+                                        "visits":  70
+                                    }
+                        },
+                        {
+                            "count":  1090,
+                            "dimensions":  {
+                                               "date":  "2026-12-01",
+                                               "requestHost":  "monoclass.monopharma.online"
+                                           },
+                            "sum":  {
+                                        "visits":  960
+                                    }
+                        },
+                        {
+                            "count":  20,
+                            "dimensions":  {
+                                               "date":  "2026-12-04",
+                                               "requestHost":  "monoclass.monopharma.online"
+                                           },
+                            "sum":  {
+                                        "visits":  10
+                                    }
+                        },
+                        {
+                            "count":  60,
+                            "dimensions":  {
+                                               "date":  "2026-12-20",
+                                               "requestHost":  "mononr.monopharma.online"
+                                           },
+                            "sum":  {
+                                        "visits":  30
+                                    }
+                        },
+                        {
+                            "count":  10,
+                            "dimensions":  {
+                                               "date":  "2026-12-20",
+                                               "requestHost":  "monovercel.monopharma.online"
+                                           },
+                            "sum":  {
+                                        "visits":  10
+                                    }
+                        },
+                        {
+                            "count":  80,
+                            "dimensions":  {
+                                               "date":  "2026-12-20",
+                                               "requestHost":  "monosystem.monopharma.online"
+                                           },
+                            "sum":  {
+                                        "visits":  50
+                                    }
+                        },
+                        {
+                            "count":  30,
+                            "dimensions":  {
+                                               "date":  "2026-12-20",
+                                               "requestHost":  "allmonosystem.monopharma.online"
+                                           },
+                            "sum":  {
+                                        "visits":  30
+                                    }
+                        },
+                        {
+                            "count":  10,
+                            "dimensions":  {
+                                               "date":  "2026-12-20",
+                                               "requestHost":  "monoqbank.monopharma.online"
+                                           },
+                            "sum":  {
+                                        "visits":  10
+                                    }
+                        },
+                        {
+                            "count":  20,
+                            "dimensions":  {
+                                               "date":  "2026-12-21",
+                                               "requestHost":  "monosystem.monopharma.online"
+                                           },
+                            "sum":  {
+                                        "visits":  10
+                                    }
+                        },
+                        {
+                            "count":  140,
+                            "dimensions":  {
+                                               "date":  "2026-12-21",
+                                               "requestHost":  "monoclass.monopharma.online"
+                                           },
+                            "sum":  {
+                                        "visits":  110
+                                    }
+                        },
+                        {
+                            "count":  20,
+                            "dimensions":  {
+                                               "date":  "2026-12-21",
+                                               "requestHost":  "mononr.monopharma.online"
+                                           },
+                            "sum":  {
+                                        "visits":  0
+                                    }
+                        },
+                        {
+                            "count":  180,
+                            "dimensions":  {
+                                               "date":  "2026-12-22",
+                                               "requestHost":  "mononr.monopharma.online"
+                                           },
+                            "sum":  {
+                                        "visits":  30
+                                    }
+                        },
+                        {
+                            "count":  90,
+                            "dimensions":  {
+                                               "date":  "2026-12-22",
+                                               "requestHost":  "monoclass.monopharma.online"
+                                           },
+                            "sum":  {
+                                        "visits":  90
+                                    }
+                        },
+                        {
+                            "count":  50,
+                            "dimensions":  {
+                                               "date":  "2026-12-22",
+                                               "requestHost":  "monosystem.monopharma.online"
+                                           },
+                            "sum":  {
+                                        "visits":  30
+                                    }
+                        },
+                        {
+                            "count":  1420,
+                            "dimensions":  {
+                                               "date":  "2026-12-23",
+                                               "requestHost":  "monosystem.monopharma.online"
+                                           },
+                            "sum":  {
+                                        "visits":  740
+                                    }
+                        },
+                        {
+                            "count":  20,
+                            "dimensions":  {
+                                               "date":  "2026-12-23",
+                                               "requestHost":  "dawaview.monopharma.online"
+                                           },
+                            "sum":  {
+                                        "visits":  20
+                                    }
+                        },
+                        {
+                            "count":  90,
+                            "dimensions":  {
+                                               "date":  "2026-12-23",
+                                               "requestHost":  "mononr.monopharma.online"
+                                           },
+                            "sum":  {
+                                        "visits":  20
+                                    }
+                        },
+                        {
+                            "count":  130,
+                            "dimensions":  {
+                                               "date":  "2026-12-23",
+                                               "requestHost":  "monoclass.monopharma.online"
+                                           },
+                            "sum":  {
+                                        "visits":  100
+                                    }
+                        },
+                        {
+                            "count":  50,
+                            "dimensions":  {
+                                               "date":  "2026-12-23",
+                                               "requestHost":  "allmonosystem.monopharma.online"
+                                           },
+                            "sum":  {
+                                        "visits":  0
+                                    }
+                        },
+                        {
+                            "count":  130,
+                            "dimensions":  {
+                                               "date":  "2026-12-24",
+                                               "requestHost":  "mononr.monopharma.online"
+                                           },
+                            "sum":  {
+                                        "visits":  10
+                                    }
+                        },
+                        {
+                            "count":  1790,
+                            "dimensions":  {
+                                               "date":  "2026-12-24",
+                                               "requestHost":  "monosystem.monopharma.online"
+                                           },
+                            "sum":  {
+                                        "visits":  760
+                                    }
+                        },
+                        {
+                            "count":  250,
+                            "dimensions":  {
+                                               "date":  "2026-12-24",
+                                               "requestHost":  "monoclass.monopharma.online"
+                                           },
+                            "sum":  {
+                                        "visits":  60
+                                    }
+                        },
+                        {
+                            "count":  70,
+                            "dimensions":  {
+                                               "date":  "2026-12-25",
+                                               "requestHost":  "monoclass.monopharma.online"
+                                           },
+                            "sum":  {
+                                        "visits":  20
+                                    }
+                        },
+                        {
+                            "count":  500,
+                            "dimensions":  {
+                                               "date":  "2026-12-25",
+                                               "requestHost":  "monosystem.monopharma.online"
+                                           },
+                            "sum":  {
+                                        "visits":  230
+                                    }
+                        },
+                        {
+                            "count":  20,
+                            "dimensions":  {
+                                               "date":  "2026-12-25",
+                                               "requestHost":  "mononr.monopharma.online"
+                                           },
+                            "sum":  {
+                                        "visits":  10
+                                    }
+                        },
+                        {
+                            "count":  150,
+                            "dimensions":  {
+                                               "date":  "2026-12-26",
+                                               "requestHost":  "mononr.monopharma.online"
+                                           },
+                            "sum":  {
+                                        "visits":  10
+                                    }
+                        },
+                        {
+                            "count":  10,
+                            "dimensions":  {
+                                               "date":  "2026-12-26",
+                                               "requestHost":  "monodose.monopharma.online"
+                                           },
+                            "sum":  {
+                                        "visits":  10
+                                    }
+                        },
+                        {
+                            "count":  440,
+                            "dimensions":  {
+                                               "date":  "2026-12-26",
+                                               "requestHost":  "monosystem.monopharma.online"
+                                           },
+                            "sum":  {
+                                        "visits":  190
+                                    }
+                        },
+                        {
+                            "count":  80,
+                            "dimensions":  {
+                                               "date":  "2026-12-27",
+                                               "requestHost":  "monosystem.monopharma.online"
+                                           },
+                            "sum":  {
+                                        "visits":  40
+                                    }
+                        },
+                        {
+                            "count":  100,
+                            "dimensions":  {
+                                               "date":  "2026-12-27",
+                                               "requestHost":  "mononr.monopharma.online"
+                                           },
+                            "sum":  {
+                                        "visits":  0
+                                    }
+                        },
+                        {
+                            "count":  130,
+                            "dimensions":  {
+                                               "date":  "2026-12-28",
+                                               "requestHost":  "monosystem.monopharma.online"
+                                           },
+                            "sum":  {
+                                        "visits":  60
+                                    }
+                        },
+                        {
+                            "count":  10,
+                            "dimensions":  {
+                                               "date":  "2026-12-28",
+                                               "requestHost":  "monodose.monopharma.online"
+                                           },
+                            "sum":  {
+                                        "visits":  10
+                                    }
+                        },
+                        {
+                            "count":  40,
+                            "dimensions":  {
+                                               "date":  "2026-12-28",
+                                               "requestHost":  "mononr.monopharma.online"
+                                           },
+                            "sum":  {
+                                        "visits":  10
+                                    }
+                        },
+                        {
+                            "count":  200,
+                            "dimensions":  {
+                                               "date":  "2026-12-29",
+                                               "requestHost":  "monosystem.monopharma.online"
+                                           },
+                            "sum":  {
+                                        "visits":  100
+                                    }
+                        },
+                        {
+                            "count":  40,
+                            "dimensions":  {
+                                               "date":  "2026-12-29",
+                                               "requestHost":  "allmonosystem.monopharma.online"
+                                           },
+                            "sum":  {
+                                        "visits":  10
+                                    }
+                        },
+                        {
+                            "count":  80,
+                            "dimensions":  {
+                                               "date":  "2026-12-29",
+                                               "requestHost":  "mononr.monopharma.online"
+                                           },
+                            "sum":  {
+                                        "visits":  30
+                                    }
+                        }
+                    ],
+    "devicesByHost":  [
+                          {
+                              "count":  4070,
+                              "dimensions":  {
+                                                 "deviceType":  "mobile",
+                                                 "requestHost":  "monosystem.monopharma.online"
+                                             },
+                              "sum":  {
+                                          "visits":  2180
+                                      }
+                          },
+                          {
+                              "count":  1580,
+                              "dimensions":  {
+                                                 "deviceType":  "desktop",
+                                                 "requestHost":  "monoclass.monopharma.online"
+                                             },
+                              "sum":  {
+                                          "visits":  1130
+                                      }
+                          },
+                          {
+                              "count":  860,
+                              "dimensions":  {
+                                                 "deviceType":  "desktop",
+                                                 "requestHost":  "mononr.monopharma.online"
+                                             },
+                              "sum":  {
+                                          "visits":  140
+                                      }
+                          },
+                          {
+                              "count":  610,
+                              "dimensions":  {
+                                                 "deviceType":  "desktop",
+                                                 "requestHost":  "monosystem.monopharma.online"
+                                             },
+                              "sum":  {
+                                          "visits":  20
+                                      }
+                          },
+                          {
+                              "count":  290,
+                              "dimensions":  {
+                                                 "deviceType":  "mobile",
+                                                 "requestHost":  "monoclass.monopharma.online"
+                                             },
+                              "sum":  {
+                                          "visits":  280
+                                      }
+                          },
+                          {
+                              "count":  70,
+                              "dimensions":  {
+                                                 "deviceType":  "desktop",
+                                                 "requestHost":  "allmonosystem.monopharma.online"
+                                             },
+                              "sum":  {
+                                          "visits":  40
+                                      }
+                          },
+                          {
+                              "count":  50,
+                              "dimensions":  {
+                                                 "deviceType":  "tablet",
+                                                 "requestHost":  "monoclass.monopharma.online"
+                                             },
+                              "sum":  {
+                                          "visits":  20
+                                      }
+                          },
+                          {
+                              "count":  50,
+                              "dimensions":  {
+                                                 "deviceType":  "tablet",
+                                                 "requestHost":  "allmonosystem.monopharma.online"
+                                             },
+                              "sum":  {
+                                          "visits":  0
+                                      }
+                          },
+                          {
+                              "count":  30,
+                              "dimensions":  {
+                                                 "deviceType":  "tablet",
+                                                 "requestHost":  "monosystem.monopharma.online"
+                                             },
+                              "sum":  {
+                                          "visits":  10
+                                      }
+                          },
+                          {
+                              "count":  20,
+                              "dimensions":  {
+                                                 "deviceType":  "mobile",
+                                                 "requestHost":  "dawaview.monopharma.online"
+                                             },
+                              "sum":  {
+                                          "visits":  20
+                                      }
+                          },
+                          {
+                              "count":  20,
+                              "dimensions":  {
+                                                 "deviceType":  "mobile",
+                                                 "requestHost":  "monodose.monopharma.online"
+                                             },
+                              "sum":  {
+                                          "visits":  20
+                                      }
+                          },
+                          {
+                              "count":  10,
+                              "dimensions":  {
+                                                 "deviceType":  "mobile",
+                                                 "requestHost":  "monovercel.monopharma.online"
+                                             },
+                              "sum":  {
+                                          "visits":  10
+                                      }
+                          },
+                          {
+                              "count":  10,
+                              "dimensions":  {
+                                                 "deviceType":  "mobile",
+                                                 "requestHost":  "monoqbank.monopharma.online"
+                                             },
+                              "sum":  {
+                                          "visits":  10
+                                      }
+                          },
+                          {
+                              "count":  10,
+                              "dimensions":  {
+                                                 "deviceType":  "mobile",
+                                                 "requestHost":  "mononr.monopharma.online"
+                                             },
+                              "sum":  {
+                                          "visits":  10
+                                      }
+                          }
+                      ],
+    "hosts24h":  [
+                     {
+                         "count":  265,
+                         "dimensions":  {
+                                            "requestHost":  "monosystem.monopharma.online"
+                                        },
+                         "sum":  {
+                                     "visits":  147
+                                 }
+                     },
+                     {
+                         "count":  108,
+                         "dimensions":  {
+                                            "requestHost":  "mononr.monopharma.online"
+                                        },
+                         "sum":  {
+                                     "visits":  19
+                                 }
+                     },
+                     {
+                         "count":  12,
+                         "dimensions":  {
+                                            "requestHost":  "allmonosystem.monopharma.online"
+                                        },
+                         "sum":  {
+                                     "visits":  2
+                                 }
+                     },
+                     {
+                         "count":  3,
+                         "dimensions":  {
+                                            "requestHost":  "monodose.monopharma.online"
+                                        },
+                         "sum":  {
+                                     "visits":  3
+                                 }
+                     }
+                 ],
+    "hosts30d":  [
+                     {
+                         "count":  4710,
+                         "dimensions":  {
+                                            "requestHost":  "monosystem.monopharma.online"
+                                        },
+                         "sum":  {
+                                     "visits":  2210
+                                 }
+                     },
+                     {
+                         "count":  1920,
+                         "dimensions":  {
+                                            "requestHost":  "monoclass.monopharma.online"
+                                        },
+                         "sum":  {
+                                     "visits":  1430
+                                 }
+                     },
+                     {
+                         "count":  870,
+                         "dimensions":  {
+                                            "requestHost":  "mononr.monopharma.online"
+                                        },
+                         "sum":  {
+                                     "visits":  150
+                                 }
+                     },
+                     {
+                         "count":  120,
+                         "dimensions":  {
+                                            "requestHost":  "allmonosystem.monopharma.online"
+                                        },
+                         "sum":  {
+                                     "visits":  40
+                                 }
+                     },
+                     {
+                         "count":  20,
+                         "dimensions":  {
+                                            "requestHost":  "monodose.monopharma.online"
+                                        },
+                         "sum":  {
+                                     "visits":  20
+                                 }
+                     },
+                     {
+                         "count":  20,
+                         "dimensions":  {
+                                            "requestHost":  "dawaview.monopharma.online"
+                                        },
+                         "sum":  {
+                                     "visits":  20
+                                 }
+                     },
+                     {
+                         "count":  10,
+                         "dimensions":  {
+                                            "requestHost":  "monoqbank.monopharma.online"
+                                        },
+                         "sum":  {
+                                     "visits":  10
+                                 }
+                     },
+                     {
+                         "count":  10,
+                         "dimensions":  {
+                                            "requestHost":  "monovercel.monopharma.online"
+                                        },
+                         "sum":  {
+                                     "visits":  10
+                                 }
+                     }
+                 ],
+    "hosts7d":  [
+                    {
+                        "count":  4634,
+                        "dimensions":  {
+                                           "requestHost":  "monosystem.monopharma.online"
+                                       },
+                        "sum":  {
+                                    "visits":  2091
+                                }
+                    },
+                    {
+                        "count":  577,
+                        "dimensions":  {
+                                           "requestHost":  "mononr.monopharma.online"
+                                       },
+                        "sum":  {
+                                    "visits":  89
+                                }
+                    },
+                    {
+                        "count":  381,
+                        "dimensions":  {
+                                           "requestHost":  "monoclass.monopharma.online"
+                                       },
+                        "sum":  {
+                                    "visits":  182
+                                }
+                    },
+                    {
+                        "count":  52,
+                        "dimensions":  {
+                                           "requestHost":  "allmonosystem.monopharma.online"
+                                       },
+                        "sum":  {
+                                    "visits":  8
+                                }
+                    },
+                    {
+                        "count":  23,
+                        "dimensions":  {
+                                           "requestHost":  "monodose.monopharma.online"
+                                       },
+                        "sum":  {
+                                    "visits":  23
+                                }
+                    },
+                    {
+                        "count":  18,
+                        "dimensions":  {
+                                           "requestHost":  "dawaview.monopharma.online"
+                                       },
+                        "sum":  {
+                                    "visits":  18
+                                }
+                    },
+                    {
+                        "count":  12,
+                        "dimensions":  {
+                                           "requestHost":  "moduty.monopharma.online"
+                                       },
+                        "sum":  {
+                                    "visits":  12
+                                }
+                    },
+                    {
+                        "count":  7,
+                        "dimensions":  {
+                                           "requestHost":  "mokholeif.monopharma.online"
+                                       },
+                        "sum":  {
+                                    "visits":  7
+                                }
+                    },
+                    {
+                        "count":  2,
+                        "dimensions":  {
+                                           "requestHost":  "monoqbank.monopharma.online"
+                                       },
+                        "sum":  {
+                                    "visits":  2
+                                }
+                    },
+                    {
+                        "count":  1,
+                        "dimensions":  {
+                                           "requestHost":  "monovercel.monopharma.online"
+                                       },
+                        "sum":  {
+                                    "visits":  1
+                                }
+                    }
+                ],
+    "pathsByHost":  [
+                        {
+                            "count":  2380,
+                            "dimensions":  {
+                                               "requestHost":  "monosystem.monopharma.online",
+                                               "requestPath":  "/"
+                                           },
+                            "sum":  {
+                                        "visits":  2130
+                                    }
+                        },
+                        {
+                            "count":  2150,
+                            "dimensions":  {
+                                               "requestHost":  "monosystem.monopharma.online",
+                                               "requestPath":  "/offersgit"
+                                           },
+                            "sum":  {
+                                        "visits":  80
+                                    }
+                        },
+                        {
+                            "count":  1350,
+                            "dimensions":  {
+                                               "requestHost":  "monoclass.monopharma.online",
+                                               "requestPath":  "/join"
+                                           },
+                            "sum":  {
+                                        "visits":  1240
+                                    }
+                        },
+                        {
+                            "count":  870,
+                            "dimensions":  {
+                                               "requestHost":  "mononr.monopharma.online",
+                                               "requestPath":  "/"
+                                           },
+                            "sum":  {
+                                        "visits":  150
+                                    }
+                        },
+                        {
+                            "count":  110,
+                            "dimensions":  {
+                                               "requestHost":  "monoclass.monopharma.online",
+                                               "requestPath":  "/arena/"
+                                           },
+                            "sum":  {
+                                        "visits":  20
+                                    }
+                        },
+                        {
+                            "count":  100,
+                            "dimensions":  {
+                                               "requestHost":  "allmonosystem.monopharma.online",
+                                               "requestPath":  "/"
+                                           },
+                            "sum":  {
+                                        "visits":  40
+                                    }
+                        },
+                        {
+                            "count":  80,
+                            "dimensions":  {
+                                               "requestHost":  "monosystem.monopharma.online",
+                                               "requestPath":  "/dev.htm"
+                                           },
+                            "sum":  {
+                                        "visits":  0
+                                    }
+                        },
+                        {
+                            "count":  70,
+                            "dimensions":  {
+                                               "requestHost":  "monoclass.monopharma.online",
+                                               "requestPath":  "/cp/game"
+                                           },
+                            "sum":  {
+                                        "visits":  10
+                                    }
+                        },
+                        {
+                            "count":  60,
+                            "dimensions":  {
+                                               "requestHost":  "monosystem.monopharma.online",
+                                               "requestPath":  "/expiry"
+                                           },
+                            "sum":  {
+                                        "visits":  0
+                                    }
+                        },
+                        {
+                            "count":  60,
+                            "dimensions":  {
+                                               "requestHost":  "monoclass.monopharma.online",
+                                               "requestPath":  "/login"
+                                           },
+                            "sum":  {
+                                        "visits":  10
+                                    }
+                        },
+                        {
+                            "count":  50,
+                            "dimensions":  {
+                                               "requestHost":  "monoclass.monopharma.online",
+                                               "requestPath":  "/presenter/666666"
+                                           },
+                            "sum":  {
+                                        "visits":  20
+                                    }
+                        },
+                        {
+                            "count":  50,
+                            "dimensions":  {
+                                               "requestHost":  "monoclass.monopharma.online",
+                                               "requestPath":  "/"
+                                           },
+                            "sum":  {
+                                        "visits":  50
+                                    }
+                        },
+                        {
+                            "count":  50,
+                            "dimensions":  {
+                                               "requestHost":  "monoclass.monopharma.online",
+                                               "requestPath":  "/presenter/299337"
+                                           },
+                            "sum":  {
+                                        "visits":  40
+                                    }
+                        },
+                        {
+                            "count":  40,
+                            "dimensions":  {
+                                               "requestHost":  "monoclass.monopharma.online",
+                                               "requestPath":  "/cp/classes"
+                                           },
+                            "sum":  {
+                                        "visits":  10
+                                    }
+                        },
+                        {
+                            "count":  40,
+                            "dimensions":  {
+                                               "requestHost":  "monosystem.monopharma.online",
+                                               "requestPath":  "/mwazna.htm"
+                                           },
+                            "sum":  {
+                                        "visits":  0
+                                    }
+                        },
+                        {
+                            "count":  30,
+                            "dimensions":  {
+                                               "requestHost":  "monoclass.monopharma.online",
+                                               "requestPath":  "/cp/reports"
+                                           },
+                            "sum":  {
+                                        "visits":  10
+                                    }
+                        },
+                        {
+                            "count":  20,
+                            "dimensions":  {
+                                               "requestHost":  "allmonosystem.monopharma.online",
+                                               "requestPath":  "/Offers%20Dash"
+                                           },
+                            "sum":  {
+                                        "visits":  0
+                                    }
+                        },
+                        {
+                            "count":  20,
+                            "dimensions":  {
+                                               "requestHost":  "monoclass.monopharma.online",
+                                               "requestPath":  "/cp/activities"
+                                           },
+                            "sum":  {
+                                        "visits":  0
+                                    }
+                        },
+                        {
+                            "count":  20,
+                            "dimensions":  {
+                                               "requestHost":  "dawaview.monopharma.online",
+                                               "requestPath":  "/"
+                                           },
+                            "sum":  {
+                                        "visits":  20
+                                    }
+                        },
+                        {
+                            "count":  20,
+                            "dimensions":  {
+                                               "requestHost":  "monodose.monopharma.online",
+                                               "requestPath":  "/"
+                                           },
+                            "sum":  {
+                                        "visits":  20
+                                    }
+                        },
+                        {
+                            "count":  20,
+                            "dimensions":  {
+                                               "requestHost":  "monoclass.monopharma.online",
+                                               "requestPath":  "/presenter/899184"
+                                           },
+                            "sum":  {
+                                        "visits":  10
+                                    }
+                        },
+                        {
+                            "count":  10,
+                            "dimensions":  {
+                                               "requestHost":  "monoclass.monopharma.online",
+                                               "requestPath":  "/cp/analytics"
+                                           },
+                            "sum":  {
+                                        "visits":  0
+                                    }
+                        },
+                        {
+                            "count":  10,
+                            "dimensions":  {
+                                               "requestHost":  "monovercel.monopharma.online",
+                                               "requestPath":  "/"
+                                           },
+                            "sum":  {
+                                        "visits":  10
+                                    }
+                        },
+                        {
+                            "count":  10,
+                            "dimensions":  {
+                                               "requestHost":  "monoclass.monopharma.online",
+                                               "requestPath":  "/cp/account"
+                                           },
+                            "sum":  {
+                                        "visits":  0
+                                    }
+                        },
+                        {
+                            "count":  10,
+                            "dimensions":  {
+                                               "requestHost":  "monoclass.monopharma.online",
+                                               "requestPath":  "/presenter/724948"
+                                           },
+                            "sum":  {
+                                        "visits":  0
+                                    }
+                        },
+                        {
+                            "count":  10,
+                            "dimensions":  {
+                                               "requestHost":  "monoclass.monopharma.online",
+                                               "requestPath":  "/presenter/205834"
+                                           },
+                            "sum":  {
+                                        "visits":  0
+                                    }
+                        },
+                        {
+                            "count":  10,
+                            "dimensions":  {
+                                               "requestHost":  "monoqbank.monopharma.online",
+                                               "requestPath":  "/"
+                                           },
+                            "sum":  {
+                                        "visits":  10
+                                    }
+                        },
+                        {
+                            "count":  10,
+                            "dimensions":  {
+                                               "requestHost":  "monoclass.monopharma.online",
+                                               "requestPath":  "/cp/workspaces"
+                                           },
+                            "sum":  {
+                                        "visits":  0
+                                    }
+                        },
+                        {
+                            "count":  10,
+                            "dimensions":  {
+                                               "requestHost":  "monoclass.monopharma.online",
+                                               "requestPath":  "/cp/settings"
+                                           },
+                            "sum":  {
+                                        "visits":  0
+                                    }
+                        },
+                        {
+                            "count":  10,
+                            "dimensions":  {
+                                               "requestHost":  "monoclass.monopharma.online",
+                                               "requestPath":  "/cp/welcome"
+                                           },
+                            "sum":  {
+                                        "visits":  10
+                                    }
+                        }
+                    ]
+};
+let SNAPSHOT_LABEL = "2026-12-29 23:47";
+
+const I18N = {
+  ar: {
+    dir: "rtl", lang: "ar", toggle: "English",
+    title: "لوحة تحليلات كل مواقع monopharma.online",
+    sub: "تكتشف تلقائياً أي صب دومين جديد بدون تعديل الكود — بيانات Cloudflare Web Analytics",
+    livePrefix: "مباشر · تحديث بعد",
+    sec: "ث",
+    offlineSnap: "لقطة حية:",
+    refresh: "تحديث الآن",
+    offersDash: "لوحة الصيدليات (Offers Dash) ↗",
+    selectSite: "اختر الموقع:",
+    allSites: "كل المواقع",
+    kpi24: "زيارات اليوم (بتوقيت السعودية)",
+    kpi7: "زيارات آخر ٧ أيام (الأسبوع)",
+    kpi30: "زيارات آخر ٣٠ يوم (الشهر)",
+    kpiRatio: "معدل المشاهدات / زيارة (٣٠ يوم)",
+    views: "مشاهدة صفحة",
+    viewsShort: "مشاهدة",
+    visitsShort: "زيارة",
+    activeSites: "مواقع نشطة",
+    autoDetected: "مكتشف تلقائياً",
+    trendAll: "منحنى الزيارات والمشاهدات اليومية — كل المواقع",
+    trendOne: "منحنى الزيارات والمشاهدات —",
+    legVisits: "الزيارات",
+    legViews: "المشاهدات",
+    deviceTitle: "توزيع الأجهزة (٣٠ يوم)",
+    deviceBadge: "موبايل / كمبيوتر",
+    tableTitle: "مقارنة تفصيلية لكل المواقع (اضغط على أي موقع للتصفية)",
+    tableBadge: "اكتشاف تلقائي للصب دومينز",
+    cols: ["الموقع (Host)", "زيارات اليوم", "زيارات الأسبوع", "زيارات الشهر", "مشاهدات الشهر", "صفحة / زيارة"],
+    pathsTitle: "أكثر الصفحات فتحاً (٣٠ يوم)",
+    pathsBadge: "المسار والمشاهدات",
+    countriesTitle: "توزيع الزوار حسب الدولة (٣٠ يوم)",
+    countriesBadge: "الدولة والزيارات",
+    noPaths: "لا توجد بيانات مسارات مسجلة لهذا الموقع.",
+    noCountries: "لا توجد بيانات دول مسجلة لهذا الموقع.",
+    noData: "لا توجد بيانات كافية بعد.",
+    phTitle: "أرقام الصيدليات الزائرة اليوم (بتوقيت السعودية — مباشر من Supabase)",
+    phCols: ["رقم الصيدلية", "الحالة", "عدد النبضات/الزيارات", "آخر موقع", "آخر صفحة", "آخر ظهور"],
+    phOnline: "أونلاين الآن",
+    phRecent: "زارت اليوم",
+    phPending: "شغّل ملف supabase-setup.sql مرة واحدة في Supabase SQL Editor لتظهر أرقام الصيدليات تلقائياً هنا.",
+    phEmpty: "لا توجد زيارات مسجلة برقم صيدلية في آخر ٢٤ ساعة بعد.",
+    footerLeft: "MonoAnalytics · مبني على Cloudflare Web Analytics لدومين monopharma.online",
+    footerRight: "أي صب دومين جديد يضاف تحت monopharma.online سيظهر هنا تلقائياً.",
+    devNames: { mobile: "موبايل", desktop: "كمبيوتر", tablet: "تابلت", other: "أخرى" },
+    countries: {
+      SA: "السعودية", EG: "مصر", US: "أمريكا", AE: "الإمارات", KW: "الكويت",
+      DE: "ألمانيا", GB: "بريطانيا", FR: "فرنسا", NL: "هولندا", SG: "سنغافورة",
+      IN: "الهند", QA: "قطر", BH: "البحرين", OM: "عُمان", JO: "الأردن", IE: "أيرلندا",
+      CA: "كندا", TR: "تركيا", FI: "فنلندا", SE: "السويد"
+    }
+  },
+  en: {
+    dir: "ltr", lang: "en", toggle: "العربية",
+    title: "MonoAnalytics — All monopharma.online Sites",
+    sub: "Auto-discovers every new subdomain with zero code changes — Cloudflare Web Analytics",
+    livePrefix: "Live · Auto-refresh in",
+    sec: "s",
+    offlineSnap: "Snapshot:",
+    refresh: "Refresh now",
+    offersDash: "Offers Dash (Pharmacies) ↗",
+    selectSite: "Filter site:",
+    allSites: "All Sites",
+    kpi24: "Today's Visits (KSA · UTC+3)",
+    kpi7: "Visits · Last 7 Days (Week)",
+    kpi30: "Visits · Last 30 Days (Month)",
+    kpiRatio: "Pageviews / Visit (30d)",
+    views: "pageviews",
+    viewsShort: "views",
+    visitsShort: "visits",
+    activeSites: "active sites",
+    autoDetected: "Auto-discovered",
+    trendAll: "Daily Visits & Pageviews — All Sites",
+    trendOne: "Daily Visits & Pageviews —",
+    legVisits: "Visits",
+    legViews: "Pageviews",
+    deviceTitle: "Device Breakdown (30d)",
+    deviceBadge: "Mobile / Desktop",
+    tableTitle: "All Sites Comparison (Click any site to filter)",
+    tableBadge: "Dynamic Subdomain Discovery",
+    cols: ["Host", "24h Visits", "7d Visits", "30d Visits", "30d Views", "Views / Visit"],
+    pathsTitle: "Top Pages (30d)",
+    pathsBadge: "Path & Views",
+    countriesTitle: "Top Countries (30d)",
+    countriesBadge: "Country & Visits",
+    noPaths: "No path data recorded for this site yet.",
+    noCountries: "No country data recorded for this site yet.",
+    noData: "Not enough data yet.",
+    phTitle: "Visiting Pharmacy Codes Today (KSA · Live from Supabase)",
+    phCols: ["Pharmacy Code", "Status", "Visits / Pings", "Last Host", "Last Page", "Last Seen"],
+    phOnline: "Online Now",
+    phRecent: "Visited 24h",
+    phPending: "Run supabase-setup.sql once in Supabase SQL Editor to start showing visiting pharmacy codes here automatically.",
+    phEmpty: "No pharmacy visits logged in the last 24 hours yet.",
+    footerLeft: "MonoAnalytics · Powered by Cloudflare Web Analytics for monopharma.online",
+    footerRight: "Any new subdomain under monopharma.online appears automatically.",
+    devNames: { mobile: "Mobile", desktop: "Desktop", tablet: "Tablet", other: "Other" },
+    countries: {
+      SA: "Saudi Arabia", EG: "Egypt", US: "United States", AE: "UAE", KW: "Kuwait",
+      DE: "Germany", GB: "United Kingdom", FR: "France", NL: "Netherlands", SG: "Singapore",
+      IN: "India", QA: "Qatar", BH: "Bahrain", OM: "Oman", JO: "Jordan", IE: "Ireland",
+      CA: "Canada", TR: "Turkey", FI: "Finland", SE: "Sweden"
+    }
+  }
+};
+
+let lang = localStorage.getItem("ma_lang") || "ar";
+let selectedHost = "ALL";
+let countdown = 60;
+
+function t() { return I18N[lang]; }
+function fmt(n) { return Number(n || 0).toLocaleString("en-US"); }
+function shortHost(h) { return (h || "").replace(".monopharma.online", ""); }
+
+function buildHostMap(arr) {
+  const m = {};
+  (arr || []).forEach(r => {
+    const h = r.dimensions.requestHost;
+    m[h] = { visits: r.sum?.visits || 0, views: r.count || 0 };
+  });
+  return m;
+}
+
+function getAllHosts() {
+  const set = new Set();
+  ["hosts30d", "hosts7d", "hosts24h"].forEach(k => {
+    (CF_DATA[k] || []).forEach(r => set.add(r.dimensions.requestHost));
+  });
+  const m30 = buildHostMap(CF_DATA.hosts30d);
+  return [...set].sort((a, b) => (m30[b]?.visits || 0) - (m30[a]?.visits || 0));
+}
+
+async function fetchLiveData() {
+  if (!LIVE_API_URL) {
+    renderStatus();
+    return;
+  }
+  try {
+    const res = await fetch(LIVE_API_URL, { cache: "no-store" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const json = await res.json();
+    if (json && json.hosts30d) {
+      CF_DATA = json;
+      SNAPSHOT_LABEL = new Date().toLocaleTimeString(lang === "ar" ? "ar-EG" : "en-US", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      renderAll();
+    }
+  } catch (e) {
+    console.warn("Live refresh fallback:", e);
+  }
+  countdown = 60;
+  renderStatus();
+}
+
+function renderStatus() {
+  const el = document.getElementById("liveStatus");
+  if (LIVE_API_URL) {
+    el.textContent = `${t().livePrefix} ${countdown}${t().sec}`;
+  } else {
+    el.textContent = `${t().offlineSnap} ${SNAPSHOT_LABEL}`;
+  }
+}
+
+function renderStaticText() {
+  const root = document.getElementById("htmlRoot");
+  root.dir = t().dir;
+  root.lang = t().lang;
+  document.getElementById("hdrTitle").textContent = t().title;
+  document.getElementById("hdrSub").textContent = t().sub;
+  document.getElementById("refreshBtn").textContent = t().refresh;
+  document.getElementById("offersDashBtn").textContent = t().offersDash;
+  document.getElementById("langToggle").textContent = t().toggle;
+  document.getElementById("lbl24").textContent = t().kpi24;
+  document.getElementById("lbl7").textContent = t().kpi7;
+  document.getElementById("lbl30").textContent = t().kpi30;
+  document.getElementById("lblRatio").textContent = t().kpiRatio;
+  document.getElementById("deviceTitle").textContent = t().deviceTitle;
+  document.getElementById("deviceBadge").textContent = t().deviceBadge;
+  document.getElementById("tableTitle").textContent = t().tableTitle;
+  document.getElementById("tableBadge").textContent = t().tableBadge;
+  document.getElementById("pathsTitle").textContent = t().pathsTitle;
+  document.getElementById("pathsBadge").textContent = t().pathsBadge;
+  document.getElementById("countriesTitle").textContent = t().countriesTitle;
+  document.getElementById("countriesBadge").textContent = t().countriesBadge;
+  document.getElementById("phTitle").textContent = t().phTitle;
+  document.getElementById("phThead").innerHTML = `<tr>${t().phCols.map(c => `<th>${c}</th>`).join("")}</tr>`;
+  document.getElementById("footerLeft").textContent = t().footerLeft;
+  document.getElementById("footerRight").textContent = t().footerRight;
+  document.getElementById("sitesThead").innerHTML = `<tr>${t().cols.map(c => `<th>${c}</th>`).join("")}</tr>`;
+  renderStatus();
+}
+
+function renderTabs(hosts) {
+  const wrap = document.getElementById("siteTabs");
+  wrap.innerHTML = `<span class="tab-label">${t().selectSite}</span>` +
+    `<button class="site-pill ${selectedHost === "ALL" ? "active" : ""}" data-h="ALL">${t().allSites} (${hosts.length})</button>` +
+    hosts.map(h => `<button class="site-pill ${selectedHost === h ? "active" : ""}" data-h="${h}"><span dir="ltr">${shortHost(h)}</span></button>`).join("");
+  wrap.querySelectorAll(".site-pill").forEach(btn => {
+    btn.addEventListener("click", () => { selectedHost = btn.dataset.h; renderAll(); });
+  });
+}
+
+function sumStats(map, host) {
+  if (host !== "ALL") return map[host] || { visits: 0, views: 0 };
+  return Object.values(map).reduce((a, b) => ({ visits: a.visits + b.visits, views: a.views + b.views }), { visits: 0, views: 0 });
+}
+
+function renderKPIs(hosts, map24, map7, map30) {
+  const s24 = sumStats(map24, selectedHost);
+  const s7  = sumStats(map7, selectedHost);
+  const s30 = sumStats(map30, selectedHost);
+  document.getElementById("kpi24v").textContent = fmt(s24.visits);
+  document.getElementById("kpi24p").textContent = `${fmt(s24.views)} ${t().views}`;
+  document.getElementById("kpi7v").textContent = fmt(s7.visits);
+  document.getElementById("kpi7p").textContent = `${fmt(s7.views)} ${t().views}`;
+  document.getElementById("kpi30v").textContent = fmt(s30.visits);
+  document.getElementById("kpi30p").textContent = `${fmt(s30.views)} ${t().views}`;
+  const ratio = s30.visits > 0 ? (s30.views / s30.visits).toFixed(2) : (s30.views > 0 ? "∞" : "0.0");
+  document.getElementById("kpiRatio").textContent = ratio;
+  document.getElementById("kpiActiveSites").textContent = selectedHost === "ALL" ? `${hosts.length} ${t().activeSites}` : shortHost(selectedHost);
+}
+
+// Pure Zero-Dependency Interactive SVG Area Chart
+function renderTrend() {
+  const byDate = {};
+  (CF_DATA.dailyByHost || []).forEach(r => {
+    if (selectedHost !== "ALL" && r.dimensions.requestHost !== selectedHost) return;
+    const d = r.dimensions.date;
+    if (!byDate[d]) byDate[d] = { visits: 0, views: 0 };
+    byDate[d].visits += r.sum?.visits || 0;
+    byDate[d].views += r.count || 0;
+  });
+  const dates = Object.keys(byDate).sort();
+  document.getElementById("trendTitle").textContent =
+    selectedHost === "ALL" ? t().trendAll : `${t().trendOne} ${shortHost(selectedHost)}`;
+  document.getElementById("trendLegend").innerHTML =
+    `<div class="leg-item"><span class="leg-dot" style="background:#0284c7"></span>${t().legViews}</div>` +
+    `<div class="leg-item"><span class="leg-dot" style="background:#0d9488"></span>${t().legVisits}</div>`;
+
+  const container = document.getElementById("trendChart");
+  if (!dates.length) {
+    container.innerHTML = `<p style="color:#64748b;font-size:13px;padding:40px 0;text-align:center;">${t().noData}</p>`;
+    return;
+  }
+
+  const vw = 760, vh = 260, padL = 48, padR = 18, padT = 16, padB = 34;
+  const cw = vw - padL - padR, ch = vh - padT - padB;
+  const maxVal = Math.max(1, ...dates.map(d => Math.max(byDate[d].views, byDate[d].visits)));
+  const xAt = i => dates.length === 1 ? padL + cw / 2 : padL + (i / (dates.length - 1)) * cw;
+  const yAt = v => padT + ch - (v / maxVal) * ch;
+
+  const viewsPts = dates.map((d, i) => [xAt(i), yAt(byDate[d].views)]);
+  const visitsPts = dates.map((d, i) => [xAt(i), yAt(byDate[d].visits)]);
+  const toLine = pts => pts.map((p, i) => `${i === 0 ? "M" : "L"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ");
+  const toArea = pts => `${toLine(pts)} L${pts[pts.length-1][0].toFixed(1)},${padT+ch} L${pts[0][0].toFixed(1)},${padT+ch} Z`;
+
+  let grid = "";
+  for (let g = 0; g <= 4; g++) {
+    const gv = Math.round((maxVal * g) / 4);
+    const gy = yAt(gv);
+    grid += `<line x1="${padL}" y1="${gy}" x2="${vw-padR}" y2="${gy}" stroke="#e8eef4" stroke-width="1"/>`;
+    grid += `<text x="${padL-8}" y="${gy+4}" text-anchor="end" font-size="11" fill="#64748b">${fmt(gv)}</text>`;
+  }
+
+  const step = Math.max(1, Math.ceil(dates.length / 7));
+  const xLabels = dates.map((d, i) => (i % step === 0 || i === dates.length - 1)
+    ? `<text x="${xAt(i)}" y="${vh-10}" text-anchor="middle" font-size="11" fill="#64748b">${d.slice(5)}</text>` : "").join("");
+
+  const dots = dates.map((d, i) => `
+    <circle cx="${xAt(i)}" cy="${yAt(byDate[d].views)}" r="4.5" fill="#0284c7" stroke="#fff" stroke-width="2" />
+    <circle cx="${xAt(i)}" cy="${yAt(byDate[d].visits)}" r="4.5" fill="#0d9488" stroke="#fff" stroke-width="2" />
+    <rect x="${xAt(i)-16}" y="${padT}" width="32" height="${ch}" fill="transparent" class="hit-col" data-d="${d}" data-v="${byDate[d].visits}" data-p="${byDate[d].views}" />
+  `).join("");
+
+  container.innerHTML = `
+    <svg viewBox="0 0 ${vw} ${vh}" style="width:100%;height:auto;display:block;" dir="ltr">
+      <defs>
+        <linearGradient id="gViews" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#0284c7" stop-opacity="0.28"/>
+          <stop offset="100%" stop-color="#0284c7" stop-opacity="0.02"/>
+        </linearGradient>
+        <linearGradient id="gVisits" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#0d9488" stop-opacity="0.32"/>
+          <stop offset="100%" stop-color="#0d9488" stop-opacity="0.02"/>
+        </linearGradient>
+      </defs>
+      ${grid}
+      <path d="${toArea(viewsPts)}" fill="url(#gViews)"/>
+      <path d="${toArea(visitsPts)}" fill="url(#gVisits)"/>
+      <path d="${toLine(viewsPts)}" fill="none" stroke="#0284c7" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="${toLine(visitsPts)}" fill="none" stroke="#0d9488" stroke-width="2.5" stroke-linejoin="round"/>
+      ${xLabels}
+      ${dots}
+    </svg>`;
+
+  const tip = document.getElementById("trendTooltip");
+  container.querySelectorAll(".hit-col").forEach(col => {
+    col.addEventListener("mouseenter", e => {
+      tip.innerHTML = `<div style="color:#93c5fd;margin-bottom:2px;">${col.dataset.d}</div>
+        <div>${t().legVisits}: <strong>${fmt(col.dataset.v)}</strong></div>
+        <div>${t().legViews}: <strong>${fmt(col.dataset.p)}</strong></div>`;
+      tip.style.display = "block";
+    });
+    col.addEventListener("mousemove", e => {
+      const rect = container.parentElement.getBoundingClientRect();
+      tip.style.left = Math.min(rect.width - 150, Math.max(8, e.clientX - rect.left + 12)) + "px";
+      tip.style.top = Math.max(8, e.clientY - rect.top - 58) + "px";
+    });
+    col.addEventListener("mouseleave", () => { tip.style.display = "none"; });
+  });
+}
+
+// Pure Zero-Dependency SVG Donut Chart
+function renderDevices() {
+  const devMap = {};
+  (CF_DATA.devicesByHost || []).forEach(r => {
+    if (selectedHost !== "ALL" && r.dimensions.requestHost !== selectedHost) return;
+    const k = r.dimensions.deviceType || "other";
+    devMap[k] = (devMap[k] || 0) + (r.count || 0);
+  });
+  const entries = Object.entries(devMap).sort((a, b) => b[1] - a[1]);
+  const total = entries.reduce((s, e) => s + e[1], 0);
+  const wrap = document.getElementById("deviceChart");
+  if (!total) {
+    wrap.innerHTML = `<p style="color:#64748b;font-size:13px;">${t().noData}</p>`;
+    return;
+  }
+
+  const colors = ["#0d9488", "#0284c7", "#d97706", "#64748b"];
+  const r = 68, circ = 2 * Math.PI * r;
+  let offset = 0;
+  const segs = entries.map(([k, val], i) => {
+    const frac = val / total;
+    const dash = frac * circ;
+    const s = `<circle cx="90" cy="90" r="${r}" fill="none" stroke="${colors[i % colors.length]}"
+      stroke-width="24" stroke-dasharray="${dash.toFixed(2)} ${circ.toFixed(2)}"
+      stroke-dashoffset="${(-offset).toFixed(2)}" transform="rotate(-90 90 90)"/>`;
+    offset += dash;
+    return s;
+  }).join("");
+
+  const legend = entries.map(([k, val], i) => {
+    const pct = Math.round((val / total) * 100);
+    return `<div class="dleg-row">
+      <div class="dleg-left"><span class="dleg-swatch" style="background:${colors[i % colors.length]}"></span>${t().devNames[k] || k}</div>
+      <span>${pct}% <small style="color:#64748b;">(${fmt(val)})</small></span>
+    </div>`;
+  }).join("");
+
+  wrap.innerHTML = `
+    <svg width="180" height="180" viewBox="0 0 180 180">
+      <circle cx="90" cy="90" r="${r}" fill="none" stroke="#eef2f6" stroke-width="24"/>
+      ${segs}
+      <text x="90" y="86" text-anchor="middle" font-size="22" font-weight="900" fill="#0f2942">${fmt(total)}</text>
+      <text x="90" y="106" text-anchor="middle" font-size="11" font-weight="700" fill="#64748b">${t().viewsShort}</text>
+    </svg>
+    <div class="donut-legend">${legend}</div>`;
+}
+
+function renderSitesTable(hosts, map24, map7, map30) {
+  const tbody = document.getElementById("sitesTbody");
+  tbody.innerHTML = hosts.map(h => {
+    const a = map24[h] || { visits: 0, views: 0 };
+    const b = map7[h]  || { visits: 0, views: 0 };
+    const c = map30[h] || { visits: 0, views: 0 };
+    const ratio = c.visits > 0 ? (c.views / c.visits).toFixed(2) : "—";
+    return `<tr class="clickable ${selectedHost === h ? "selected-row" : ""}" data-h="${h}">
+      <td><span class="host-chip">${h}</span></td>
+      <td><span class="num-pill">${fmt(a.visits)}</span></td>
+      <td>${fmt(b.visits)}</td>
+      <td><strong>${fmt(c.visits)}</strong></td>
+      <td>${fmt(c.views)}</td>
+      <td>${ratio}</td>
+    </tr>`;
+  }).join("");
+  tbody.querySelectorAll("tr").forEach(tr => {
+    tr.addEventListener("click", () => {
+      selectedHost = selectedHost === tr.dataset.h ? "ALL" : tr.dataset.h;
+      renderAll();
+    });
+  });
+}
+
+function renderPaths() {
+  const agg = {};
+  (CF_DATA.pathsByHost || []).forEach(r => {
+    if (selectedHost !== "ALL" && r.dimensions.requestHost !== selectedHost) return;
+    const key = selectedHost === "ALL" ? `${shortHost(r.dimensions.requestHost)}${r.dimensions.requestPath}` : r.dimensions.requestPath;
+    if (!agg[key]) agg[key] = { views: 0, visits: 0 };
+    agg[key].views += r.count || 0;
+    agg[key].visits += r.sum?.visits || 0;
+  });
+  const rows = Object.entries(agg).sort((a, b) => b[1].views - a[1].views).slice(0, 10);
+  const max = rows[0]?.[1].views || 1;
+  document.getElementById("pathsBody").innerHTML = rows.length
+    ? rows.map(([p, v]) => `
+        <div class="bar-row">
+          <div class="bar-top">
+            <span dir="ltr" style="color:#0f2942;font-weight:800;">${p}</span>
+            <span style="color:#0284c7;">${fmt(v.views)} ${t().viewsShort} · ${fmt(v.visits)} ${t().visitsShort}</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:${Math.max(4, Math.round(v.views / max * 100))}%"></div></div>
+        </div>`).join("")
+    : `<p style="color:#64748b;font-size:13px;">${t().noPaths}</p>`;
+}
+
+function renderCountries() {
+  const agg = {};
+  (CF_DATA.countriesByHost || []).forEach(r => {
+    if (selectedHost !== "ALL" && r.dimensions.requestHost !== selectedHost) return;
+    const c = r.dimensions.countryName || "XX";
+    if (!agg[c]) agg[c] = { views: 0, visits: 0 };
+    agg[c].views += r.count || 0;
+    agg[c].visits += r.sum?.visits || 0;
+  });
+  const rows = Object.entries(agg).sort((a, b) => b[1].views - a[1].views).slice(0, 10);
+  const max = rows[0]?.[1].views || 1;
+  document.getElementById("countriesBody").innerHTML = rows.length
+    ? rows.map(([code, v]) => `
+        <div class="bar-row">
+          <div class="bar-top">
+            <span>${t().countries[code] || code} <small style="color:#64748b;">(${code})</small></span>
+            <span style="color:#0f766e;">${fmt(v.visits)} ${t().visitsShort} · ${fmt(v.views)} ${t().viewsShort}</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill warm" style="width:${Math.max(4, Math.round(v.views / max * 100))}%"></div></div>
+        </div>`).join("")
+    : `<p style="color:#64748b;font-size:13px;">${t().noCountries}</p>`;
+}
+
+function renderAll() {
+  const hosts = getAllHosts();
+  const map24 = buildHostMap(CF_DATA.hosts24h);
+  const map7  = buildHostMap(CF_DATA.hosts7d);
+  const map30 = buildHostMap(CF_DATA.hosts30d);
+  renderStaticText();
+  renderTabs(hosts);
+  renderKPIs(hosts, map24, map7, map30);
+  renderTrend();
+  renderDevices();
+  renderSitesTable(hosts, map24, map7, map30);
+  renderPaths();
+  renderCountries();
+  if (typeof renderTodayKPIFromSupabase === "function" && lastPharmacyRows.length) {
+    renderTodayKPIFromSupabase();
+  }
+}
+
+document.getElementById("langToggle").addEventListener("click", () => {
+  lang = lang === "ar" ? "en" : "ar";
+  localStorage.setItem("ma_lang", lang);
+  renderAll();
+});
+const SB_URL = "https://uzydzvfcrlqmtondugte.supabase.co";
+const SB_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InV6eWR6dmZjcmxxbXRvbmR1Z3RlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY3OTA1MzMsImV4cCI6MjA5MjM2NjUzM30.z7-eKWrYjW9cbzTcoyyKprgXbcqCHk_kF6ETHokudzo";
+
+let lastPharmacyRows = [];
+function renderTodayKPIFromSupabase() {
+  const valid = lastPharmacyRows.filter(x => x.pharmacy_code && !String(x.pharmacy_code).includes("غير مسجّل"));
+  const online = valid.filter(x => x.is_online).length;
+  const hostFiltered = selectedHost === "ALL" ? valid : valid.filter(x => x.last_host === selectedHost);
+  const badge = document.getElementById("phBadge");
+  if (badge) {
+    badge.textContent = lang === "ar"
+      ? `إجمالي الصيدليات: ${valid.length} · أونلاين: ${online}`
+      : `Total Pharmacies: ${valid.length} · Online: ${online}`;
+  }
+  const map24 = buildHostMap(CF_DATA.hosts24h);
+  const s24 = sumStats(map24, selectedHost);
+  document.getElementById("kpi24v").textContent = fmt(hostFiltered.length);
+  document.getElementById("kpi24p").textContent = lang === "ar"
+    ? `صيدلية فريدة (Supabase) · ${fmt(s24.views)} مشاهدة`
+    : `unique pharmacies (Supabase) · ${fmt(s24.views)} views`;
+}
+
+async function fetchPharmacies() {
+  const notice = document.getElementById("phNotice");
+  const tbody = document.getElementById("phTbody");
+  try {
+    const res = await fetch(`${SB_URL}/rest/v1/rpc/get_pharmacy_visits_24h`, {
+      method: "POST",
+      headers: {
+        "apikey": SB_ANON,
+        "Authorization": `Bearer ${SB_ANON}`,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ hours_back: 24 })
+    });
+    if (!res.ok) {
+      notice.textContent = t().phPending;
+      notice.style.display = "block";
+      tbody.innerHTML = "";
+      return;
+    }
+    const rows = await res.json();
+    lastPharmacyRows = Array.isArray(rows) ? rows : [];
+    renderTodayKPIFromSupabase();
+    if (!lastPharmacyRows.length) {
+      notice.textContent = t().phEmpty;
+      notice.style.display = "block";
+      tbody.innerHTML = "";
+      return;
+    }
+    notice.style.display = "none";
+    tbody.innerHTML = lastPharmacyRows.map(r => `
+      <tr>
+        <td><strong dir="ltr">${r.pharmacy_code}</strong></td>
+        <td><span class="num-pill" style="${r.is_online ? "background:#e6f7f5;color:#0f766e;" : ""}">${r.is_online ? t().phOnline : t().phRecent}</span></td>
+        <td><strong>${fmt(r.visits_count)}</strong></td>
+        <td><span class="host-chip">${r.last_host || "-"}</span></td>
+        <td><span dir="ltr">${r.last_path || "/"}</span></td>
+        <td dir="ltr">${new Date(r.last_seen_at).toLocaleTimeString(lang === "ar" ? "ar-EG" : "en-US", { hour: "2-digit", minute: "2-digit" })}</td>
+      </tr>`).join("");
+  } catch (_) {
+    notice.textContent = t().phPending;
+    notice.style.display = "block";
+  }
+}
+
+document.getElementById("refreshBtn").addEventListener("click", () => { fetchLiveData(); fetchPharmacies(); });
+
+setInterval(() => {
+  if (!LIVE_API_URL) return;
+  countdown--;
+  if (countdown <= 0) { fetchLiveData(); fetchPharmacies(); }
+  else renderStatus();
+}, 1000);
+
+renderAll();
+fetchPharmacies();
+if (LIVE_API_URL) fetchLiveData();
+</script>
+</body>
+</html>
+
+

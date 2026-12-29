@@ -1,0 +1,7 @@
+name = "monodash-api"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+CF_ACCOUNT_ID = "db39eaa51d1b0d49693c4aa3b3e11cce"
+CF_SITE_TAG = "7f01bb833e074afd9fc951237e5a9447"

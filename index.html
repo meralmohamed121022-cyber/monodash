@@ -3,7 +3,17 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>MonoAnalytics — monopharma.online</title>
+<title>MonoDash — لوحة تحليلات monopharma.online</title>
+<meta name="theme-color" content="#0d9488" />
+<meta name="application-name" content="MonoDash" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="MonoDash" />
+<link rel="icon" type="image/svg+xml" href="/icon.svg" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/manifest.webmanifest" />
 <style>
   :root {
     --bg: #f4f7fb;
@@ -226,7 +236,7 @@
 <body>
 <header>
   <div class="brand">
-    <div class="logo">MA</div>
+    <div class="logo" style="padding:0;overflow:hidden;background:transparent;box-shadow:none;"><img src="/icon.svg" alt="MonoDash" width="42" height="42" style="display:block;border-radius:12px;" /></div>
     <div>
       <h1 id="hdrTitle"></h1>
       <p id="hdrSub"></p>
@@ -237,6 +247,7 @@
       <div class="dot"></div>
       <span id="liveStatus"></span>
     </div>
+    <a class="btn" id="offersDashBtn" href="https://allmonosystem.monopharma.online/Offers%20Dash" target="_blank" rel="noopener" style="text-decoration:none;border-color:#0d9488;color:#0f766e;background:#e6f7f5;"></a>
     <button class="btn" id="refreshBtn"></button>
     <button class="btn btn-primary" id="langToggle"></button>
   </div>
@@ -320,6 +331,20 @@
       <div class="card-body" id="countriesBody"></div>
     </div>
   </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2 id="phTitle"></h2>
+      <span id="phBadge">Supabase · Live</span>
+    </div>
+    <div class="card-body" style="padding:0; overflow-x:auto;">
+      <div id="phNotice" style="padding:14px 18px;font-size:13px;color:#526277;display:none;"></div>
+      <table>
+        <thead id="phThead"></thead>
+        <tbody id="phTbody"></tbody>
+      </table>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -330,7 +355,7 @@
 <script>
 // Optional live Cloudflare Worker URL (override via ?api=https://...)
 const URL_API = new URLSearchParams(location.search).get("api") || "";
-let LIVE_API_URL = URL_API || ""; // e.g. "https://mono-analytics-api.YOUR.workers.dev/api/stats"
+let LIVE_API_URL = URL_API || "https://monodash-api.meralmohamed121022.workers.dev"; // e.g. "https://mono-analytics-api.YOUR.workers.dev/api/stats"
 
 let CF_DATA = {
     "countriesByHost":  [
@@ -1487,9 +1512,10 @@ const I18N = {
     sec: "ث",
     offlineSnap: "لقطة حية:",
     refresh: "تحديث الآن",
+    offersDash: "لوحة الصيدليات (Offers Dash) ↗",
     selectSite: "اختر الموقع:",
     allSites: "كل المواقع",
-    kpi24: "زيارات آخر ٢٤ ساعة (اليوم)",
+    kpi24: "زيارات اليوم (بتوقيت السعودية)",
     kpi7: "زيارات آخر ٧ أيام (الأسبوع)",
     kpi30: "زيارات آخر ٣٠ يوم (الشهر)",
     kpiRatio: "معدل المشاهدات / زيارة (٣٠ يوم)",
@@ -1514,6 +1540,12 @@ const I18N = {
     noPaths: "لا توجد بيانات مسارات مسجلة لهذا الموقع.",
     noCountries: "لا توجد بيانات دول مسجلة لهذا الموقع.",
     noData: "لا توجد بيانات كافية بعد.",
+    phTitle: "أرقام الصيدليات الزائرة اليوم (بتوقيت السعودية — مباشر من Supabase)",
+    phCols: ["رقم الصيدلية", "الحالة", "عدد النبضات/الزيارات", "آخر موقع", "آخر صفحة", "آخر ظهور"],
+    phOnline: "أونلاين الآن",
+    phRecent: "زارت اليوم",
+    phPending: "شغّل ملف supabase-setup.sql مرة واحدة في Supabase SQL Editor لتظهر أرقام الصيدليات تلقائياً هنا.",
+    phEmpty: "لا توجد زيارات مسجلة برقم صيدلية في آخر ٢٤ ساعة بعد.",
     footerLeft: "MonoAnalytics · مبني على Cloudflare Web Analytics لدومين monopharma.online",
     footerRight: "أي صب دومين جديد يضاف تحت monopharma.online سيظهر هنا تلقائياً.",
     devNames: { mobile: "موبايل", desktop: "كمبيوتر", tablet: "تابلت", other: "أخرى" },
@@ -1532,9 +1564,10 @@ const I18N = {
     sec: "s",
     offlineSnap: "Snapshot:",
     refresh: "Refresh now",
+    offersDash: "Offers Dash (Pharmacies) ↗",
     selectSite: "Filter site:",
     allSites: "All Sites",
-    kpi24: "Visits · Last 24 Hours (Today)",
+    kpi24: "Today's Visits (KSA · UTC+3)",
     kpi7: "Visits · Last 7 Days (Week)",
     kpi30: "Visits · Last 30 Days (Month)",
     kpiRatio: "Pageviews / Visit (30d)",
@@ -1559,6 +1592,12 @@ const I18N = {
     noPaths: "No path data recorded for this site yet.",
     noCountries: "No country data recorded for this site yet.",
     noData: "Not enough data yet.",
+    phTitle: "Visiting Pharmacy Codes Today (KSA · Live from Supabase)",
+    phCols: ["Pharmacy Code", "Status", "Visits / Pings", "Last Host", "Last Page", "Last Seen"],
+    phOnline: "Online Now",
+    phRecent: "Visited 24h",
+    phPending: "Run supabase-setup.sql once in Supabase SQL Editor to start showing visiting pharmacy codes here automatically.",
+    phEmpty: "No pharmacy visits logged in the last 24 hours yet.",
     footerLeft: "MonoAnalytics · Powered by Cloudflare Web Analytics for monopharma.online",
     footerRight: "Any new subdomain under monopharma.online appears automatically.",
     devNames: { mobile: "Mobile", desktop: "Desktop", tablet: "Tablet", other: "Other" },
@@ -1634,6 +1673,7 @@ function renderStaticText() {
   document.getElementById("hdrTitle").textContent = t().title;
   document.getElementById("hdrSub").textContent = t().sub;
   document.getElementById("refreshBtn").textContent = t().refresh;
+  document.getElementById("offersDashBtn").textContent = t().offersDash;
   document.getElementById("langToggle").textContent = t().toggle;
   document.getElementById("lbl24").textContent = t().kpi24;
   document.getElementById("lbl7").textContent = t().kpi7;
@@ -1647,6 +1687,8 @@ function renderStaticText() {
   document.getElementById("pathsBadge").textContent = t().pathsBadge;
   document.getElementById("countriesTitle").textContent = t().countriesTitle;
   document.getElementById("countriesBadge").textContent = t().countriesBadge;
+  document.getElementById("phTitle").textContent = t().phTitle;
+  document.getElementById("phThead").innerHTML = `<tr>${t().phCols.map(c => `<th>${c}</th>`).join("")}</tr>`;
   document.getElementById("footerLeft").textContent = t().footerLeft;
   document.getElementById("footerRight").textContent = t().footerRight;
   document.getElementById("sitesThead").innerHTML = `<tr>${t().cols.map(c => `<th>${c}</th>`).join("")}</tr>`;
@@ -1903,6 +1945,9 @@ function renderAll() {
   renderSitesTable(hosts, map24, map7, map30);
   renderPaths();
   renderCountries();
+  if (typeof renderTodayKPIFromSupabase === "function" && lastPharmacyRows.length) {
+    renderTodayKPIFromSupabase();
+  }
 }
 
 document.getElementById("langToggle").addEventListener("click", () => {
@@ -1910,18 +1955,86 @@ document.getElementById("langToggle").addEventListener("click", () => {
   localStorage.setItem("ma_lang", lang);
   renderAll();
 });
-document.getElementById("refreshBtn").addEventListener("click", () => fetchLiveData());
+const SB_URL = "https://uzydzvfcrlqmtondugte.supabase.co";
+const SB_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InV6eWR6dmZjcmxxbXRvbmR1Z3RlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY3OTA1MzMsImV4cCI6MjA5MjM2NjUzM30.z7-eKWrYjW9cbzTcoyyKprgXbcqCHk_kF6ETHokudzo";
+
+let lastPharmacyRows = [];
+function renderTodayKPIFromSupabase() {
+  const valid = lastPharmacyRows.filter(x => x.pharmacy_code && !String(x.pharmacy_code).includes("غير مسجّل"));
+  const online = valid.filter(x => x.is_online).length;
+  const hostFiltered = selectedHost === "ALL" ? valid : valid.filter(x => x.last_host === selectedHost);
+  const badge = document.getElementById("phBadge");
+  if (badge) {
+    badge.textContent = lang === "ar"
+      ? `إجمالي الصيدليات: ${valid.length} · أونلاين: ${online}`
+      : `Total Pharmacies: ${valid.length} · Online: ${online}`;
+  }
+  const map24 = buildHostMap(CF_DATA.hosts24h);
+  const s24 = sumStats(map24, selectedHost);
+  document.getElementById("kpi24v").textContent = fmt(hostFiltered.length);
+  document.getElementById("kpi24p").textContent = lang === "ar"
+    ? `صيدلية فريدة (Supabase) · ${fmt(s24.views)} مشاهدة`
+    : `unique pharmacies (Supabase) · ${fmt(s24.views)} views`;
+}
+
+async function fetchPharmacies() {
+  const notice = document.getElementById("phNotice");
+  const tbody = document.getElementById("phTbody");
+  try {
+    const res = await fetch(`${SB_URL}/rest/v1/rpc/get_pharmacy_visits_24h`, {
+      method: "POST",
+      headers: {
+        "apikey": SB_ANON,
+        "Authorization": `Bearer ${SB_ANON}`,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ hours_back: 24 })
+    });
+    if (!res.ok) {
+      notice.textContent = t().phPending;
+      notice.style.display = "block";
+      tbody.innerHTML = "";
+      return;
+    }
+    const rows = await res.json();
+    lastPharmacyRows = Array.isArray(rows) ? rows : [];
+    renderTodayKPIFromSupabase();
+    if (!lastPharmacyRows.length) {
+      notice.textContent = t().phEmpty;
+      notice.style.display = "block";
+      tbody.innerHTML = "";
+      return;
+    }
+    notice.style.display = "none";
+    tbody.innerHTML = lastPharmacyRows.map(r => `
+      <tr>
+        <td><strong dir="ltr">${r.pharmacy_code}</strong></td>
+        <td><span class="num-pill" style="${r.is_online ? "background:#e6f7f5;color:#0f766e;" : ""}">${r.is_online ? t().phOnline : t().phRecent}</span></td>
+        <td><strong>${fmt(r.visits_count)}</strong></td>
+        <td><span class="host-chip">${r.last_host || "-"}</span></td>
+        <td><span dir="ltr">${r.last_path || "/"}</span></td>
+        <td dir="ltr">${new Date(r.last_seen_at).toLocaleTimeString(lang === "ar" ? "ar-EG" : "en-US", { hour: "2-digit", minute: "2-digit" })}</td>
+      </tr>`).join("");
+  } catch (_) {
+    notice.textContent = t().phPending;
+    notice.style.display = "block";
+  }
+}
+
+document.getElementById("refreshBtn").addEventListener("click", () => { fetchLiveData(); fetchPharmacies(); });
 
 setInterval(() => {
   if (!LIVE_API_URL) return;
   countdown--;
-  if (countdown <= 0) fetchLiveData();
+  if (countdown <= 0) { fetchLiveData(); fetchPharmacies(); }
   else renderStatus();
 }, 1000);
 
 renderAll();
+fetchPharmacies();
 if (LIVE_API_URL) fetchLiveData();
 </script>
 </body>
 </html>
+
 
